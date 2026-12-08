@@ -42,16 +42,22 @@ Ordenadas por impacto × incertidumbre — la primera es la siguiente a atacar.
 3. [opportunity: mensualidades-parqueadero] [value] Los profesionales que pagan mensualidad en el
    parqueadero de su trabajo han pagado tarde o temido perder su cupo por olvido al menos una vez en el
    último año, y lo viven como un riesgo suficiente para registrarse en Flypass y dejar un medio de pago
-   para asegurarlo.
-4. [product] [value] Los usuarios actuales no usan Flypass en universidades, clínicas, hoteles u otros
+   para asegurarlo. — señal secundaria, sin estado: en las universidades revisadas la mensualidad se cobra
+   por descuento de nómina, sin mora ni pérdida de cupo por pago tardío; no aplica a parqueaderos
+   comerciales [docs/product/evidence/research/2026-12-08-1428-investigacion-mercado-flypass.md] (2026-12-08)
+4. [opportunity: mensualidades-parqueadero] [value] Los profesionales que pagan mensualidad en un
+   parqueadero comercial o de terceros cerca de su trabajo (sin descuento por nómina) han pagado tarde o
+   temido perder su cupo por olvido al menos una vez en el último año, y lo viven como un riesgo
+   suficiente para registrarse en Flypass y dejar un medio de pago para asegurarlo.
+5. [product] [value] Los usuarios actuales no usan Flypass en universidades, clínicas, hoteles u otros
    formatos principalmente porque no saben que está disponible allí — no porque prefieran pagar de otra
    forma ni porque no frecuenten esos lugares.
-5. [opportunity: mensualidades-parqueadero] [viability] The Parking y los dueños de los parqueaderos
+6. [opportunity: mensualidades-parqueadero] [viability] The Parking y los dueños de los parqueaderos
    aceptan recibir la mensualidad vía Flypass con conciliación diaria y estado de pago actualizado el
    mismo día.
-6. [product] [value] Una sola mala experiencia a la salida (la talanquera no abre, o el saldo por
+7. [product] [value] Una sola mala experiencia a la salida (la talanquera no abre, o el saldo por
    recarga no alcanza) basta para que el usuario deje de usar el servicio.
-7. [product] [viability] Los usuarios perciben que la comisión de $700 vale el tiempo que ahorran; la
+8. [product] [viability] Los usuarios perciben que la comisión de $700 vale el tiempo que ahorran; la
    comisión no es la causa principal de abandono.
-8. [product] [value] Los usuarios eligen Flypass sobre todo para ahorrar tiempo y no hacer fila al salir,
+9. [product] [value] Los usuarios eligen Flypass sobre todo para ahorrar tiempo y no hacer fila al salir,
    y quienes aprendieron a usarlo en centros comerciales son quienes más lo recomiendan.

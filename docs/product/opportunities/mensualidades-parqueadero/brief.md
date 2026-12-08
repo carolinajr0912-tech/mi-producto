@@ -39,13 +39,13 @@ persona actual sufre este problema → `/generate-personas`.
 
 | Señal | Procedencia | Fuente |
 |---|---|---|
-| The Parking gestiona más de 1.000 mensualidades (1 de 13 integradores habilitados) | `real` | Entrevistas con colaboradores de The Parking |
-| La mensualidad es un recurso escaso: si no se paga a tiempo se puede perder | `real` | Entrevistas en profundidad con usuarios y con The Parking |
-| Los mensualistas suelen olvidar el pago | `real` | Entrevistas en profundidad con usuarios |
-| Tiquete promedio por uso $8.500 vs. mensualidad $210.000 | `real` | Entrevistas con colaboradores de The Parking |
+| The Parking gestiona más de 1.000 mensualidades (1 de 13 integradores habilitados) | anecdótica | Conversaciones informales con colaboradores de The Parking, sin registro |
+| La mensualidad es un recurso escaso: si no se paga a tiempo se puede perder | anecdótica | Conversaciones informales con usuarios y con The Parking, sin registro |
+| Los mensualistas suelen olvidar el pago | anecdótica | Conversaciones informales con usuarios, sin registro |
+| Tiquete promedio por uso $8.500 vs. mensualidad $210.000 | anecdótica | Conversaciones informales con colaboradores de The Parking, sin registro |
 
-> Las transcripciones no están en `docs/product/evidence/`. Hasta guardarlas, nadie más puede auditar
-> estas señales ni saber cuántas personas las sostienen.
+> Son conversaciones informales sin registro (revisión 2026-12-08): no hay transcripciones que guardar
+> en `docs/product/evidence/`. Valen como anécdota hasta tener evidencia primaria nueva.
 
 ## Resultado de negocio
 
@@ -73,7 +73,12 @@ $210.000 es secundario.
   de Flypass un plan mensual que incluya una comisión… *(creencia de producto ya registrada)*
 - [opportunity: mensualidades-parqueadero] [value] Los profesionales mensualistas han pagado tarde o
   temido perder su cupo por olvido al menos una vez en el último año, y lo viven como un riesgo
-  suficiente para registrarse en Flypass y dejar un medio de pago para asegurarlo.
+  suficiente para registrarse en Flypass y dejar un medio de pago para asegurarlo. *(señal secundaria:
+  en universidades se cobra por nómina, sin mora — ver overview)*
+- [opportunity: mensualidades-parqueadero] [value] Los profesionales que pagan mensualidad en un
+  parqueadero comercial o de terceros cerca de su trabajo (sin descuento por nómina) han pagado tarde o
+  temido perder su cupo por olvido al menos una vez en el último año, y lo viven como un riesgo
+  suficiente para registrarse en Flypass y dejar un medio de pago. *(agregada en la revisión 2026-12-08)*
 - [opportunity: mensualidades-parqueadero] [viability] The Parking y los dueños de los parqueaderos
   aceptan recibir la mensualidad vía Flypass con conciliación diaria y estado de pago actualizado el
   mismo día.
