@@ -35,14 +35,23 @@ producto se popularizó primero.
 
 Ordenadas por impacto × incertidumbre — la primera es la siguiente a atacar.
 
-1. [product] [value] Los usuarios actuales no usan Flypass en universidades, clínicas, hoteles u otros
-   formatos principalmente porque no saben que está disponible allí — no porque prefieran pagar de otra
-   forma ni porque no frecuenten esos lugares.
+1. [opportunity: mensualidades-parqueadero] [viability] Los 13 integradores tecnológicos habilitados con
+   Flypass gestionan en conjunto ≥ 5.000 mensualidades — no solo las 1.000+ conocidas de The Parking.
 2. [product] [viability] Una parte relevante de quienes pagan mensualidad de parqueadero pagaría a través
    de Flypass un plan mensual que incluya una comisión, en lugar de pagarlo directamente al parqueadero.
-3. [product] [value] Una sola mala experiencia a la salida (la talanquera no abre, o el saldo por
+3. [opportunity: mensualidades-parqueadero] [value] Los profesionales que pagan mensualidad en el
+   parqueadero de su trabajo han pagado tarde o temido perder su cupo por olvido al menos una vez en el
+   último año, y lo viven como un riesgo suficiente para registrarse en Flypass y dejar un medio de pago
+   para asegurarlo.
+4. [product] [value] Los usuarios actuales no usan Flypass en universidades, clínicas, hoteles u otros
+   formatos principalmente porque no saben que está disponible allí — no porque prefieran pagar de otra
+   forma ni porque no frecuenten esos lugares.
+5. [opportunity: mensualidades-parqueadero] [viability] The Parking y los dueños de los parqueaderos
+   aceptan recibir la mensualidad vía Flypass con conciliación diaria y estado de pago actualizado el
+   mismo día.
+6. [product] [value] Una sola mala experiencia a la salida (la talanquera no abre, o el saldo por
    recarga no alcanza) basta para que el usuario deje de usar el servicio.
-4. [product] [viability] Los usuarios perciben que la comisión de $700 vale el tiempo que ahorran; la
+7. [product] [viability] Los usuarios perciben que la comisión de $700 vale el tiempo que ahorran; la
    comisión no es la causa principal de abandono.
-5. [product] [value] Los usuarios eligen Flypass sobre todo para ahorrar tiempo y no hacer fila al salir,
+8. [product] [value] Los usuarios eligen Flypass sobre todo para ahorrar tiempo y no hacer fila al salir,
    y quienes aprendieron a usarlo en centros comerciales son quienes más lo recomiendan.
