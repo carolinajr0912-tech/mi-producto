@@ -21,7 +21,7 @@ modelo — verificar]` es hipótesis.
    el cupo asegurado sin renovar; ningún reglamento revisado quita el cupo por pago tardío (solo por causas disciplinarias o voluntarias). El dolor, si existe, es más probable en mensualistas de **parqueaderos comerciales o de terceros** cerca del trabajo, o en contratistas sin nómina.
 2. **Nadie ofrece hoy el pago digital recurrente de la mensualidad** — ni tags, ni operadores, ni
    integradores, según lo público. Espacio libre, pero eso no prueba demanda; Gopass ya tiene cobro recurrente montado (membresía) y podría moverse rápido.
-3. **Cobrar comisión al usuario tiene antecedente regulatorio** (cargos de la SIC a Gopass; denuncias y multa previa a F2X/Flypass). Para el parqueadero, en cambio, un fijo de $700 es muy inferior a una pasarela (≈2,65% + $700 + IVA ≈ $6.200 sobre $210.000).
+3. **Cobrar comisión al usuario tiene antecedente regulatorio** (cargos de la SIC a Gopass; denuncias y multa previa a F2X/Flypass). Para el parqueadero, en cambio, un fijo de $700 es muy inferior a una pasarela (≈2,65% + $700 + IVA ≈ $6.200 sobre $210.000). Ojo: hoy el usuario paga $700 por uso en el plan Standard (más $1.650 por recarga) y $2.500 en el plan Colpass.
 
 ## Competidores directos y posicionamiento
 
@@ -89,10 +89,13 @@ existe y se gestiona por sistema; no prueba que los mensualistas quieran pagarlo
 | Mercado Pago | 3,29% + $800 + IVA | [verificar — contenido patrocinado] |
 | ePayco | 2,79–3,50% + $700 + IVA; tiene "Suscripciones" | [verificar — blog de terceros] |
 | PayU | Mínimo $570 + IVA (Nequi/efectivo) | [verificado: https://corporate.payu.com/?p=36826 — 2026-12-08] |
-| Flypass (público) | $700 por **recarga**; "Pasa y Paga" $100 por débito (Bancolombia) / $220 por peaje (prensa) | [verificado (snippet): https://www.bancolombia.com/personas/productos-servicios/pagos/flypass — 2026-12-08]; [verificado: https://www.publimetro.co/noticias/2026/09/15/paga-peajes-con-flypass-revise-bien-sus-cobros-hay-denuncias-por-pagos-de-mas-y-mintransporte-ya-respondio/ — 2026-12-08] |
+| Flypass Standard | $700 por uso de parqueadero + $1.650 por recarga; $220 por peaje (Pasa y Paga) | [verificado: https://www.flypass.com.co/tarifas — 2026-12-08] |
+| Flypass Colpass | $2.500 por uso de parqueadero; recarga y peaje $0 hasta 31-ene-2027 | [verificado: https://www.flypass.com.co/tarifas — 2026-12-08] |
 
-- La comisión de $700 por transacción de parqueo del overview es una decisión interna; no aparece en
-  fuentes públicas. No se trata como contradicción.
+- *Actualizado 2026-12-08 14:30:* una versión anterior de este archivo decía que la comisión de $700 no
+  aparecía en fuentes públicas (citando a Bancolombia, que publica $700 por recarga). La página de
+  tarifas de Flypass sí la publica, pero solo para el plan Standard, que además cobra $1.650 por recarga;
+  el plan Colpass cobra $2.500 por uso. Detalle en `2026-12-08-1426-creencias-producto-flypass.md`.
 - Riesgo regulatorio: denuncia 2026 contra F2X por cobro de ~$220 en peajes y multa previa de la SIC
   (> $700 M) por cláusulas abusivas [verificado: https://www.ntn24.com/noticias-actualidad/ministerio-de-transporte-responde-por-cobro-adicional-en-los-peajes-ningun-operador-de-peajes-electronicos-esta-autorizado-a-cobrarle-de-mas-649548 — 2026-12-08].
 - En pasarelas la comisión la absorbe el comercio; en tags, el usuario (recargas, membresías). Lo que pagan
