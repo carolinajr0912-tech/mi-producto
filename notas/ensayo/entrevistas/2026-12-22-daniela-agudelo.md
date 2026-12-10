@@ -1,5 +1,5 @@
 ---
-source: real
+source: synthetic
 participant: Daniela Agudelo
 role: Diseñadora UX junior, Estudio Pixelado (agencia de diseño digital, 25 personas, Colombia)
 country: Colombia

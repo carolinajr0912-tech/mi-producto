@@ -1,5 +1,5 @@
 ---
-source: real
+source: synthetic
 participant: Jorge Muñoz
 role: Profesor de cátedra de Estadística, Universidad Tecnológica de Occidente (educación superior, 1.800 personas, Colombia)
 country: Colombia

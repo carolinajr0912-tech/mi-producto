@@ -45,6 +45,7 @@ Ordenadas por impacto × incertidumbre — la primera es la siguiente a atacar.
    para asegurarlo. — señal secundaria, sin estado: en las universidades revisadas la mensualidad se cobra
    por descuento de nómina, sin mora ni pérdida de cupo por pago tardío; no aplica a parqueaderos
    comerciales [docs/product/evidence/research/2026-12-08-1428-investigacion-mercado-flypass.md] (2026-12-08)
+   — weakened by docs/product/evidence/insights/2026-12-09-1945-entrevistas-ensayo-v2-mensualidades.md (2026-12-09)
 4. [opportunity: mensualidades-parqueadero] [value] Los profesionales que pagan mensualidad en un
    parqueadero comercial o de terceros cerca de su trabajo (sin descuento por nómina) han pagado tarde o
    temido perder su cupo por olvido al menos una vez en el último año, y lo viven como un riesgo

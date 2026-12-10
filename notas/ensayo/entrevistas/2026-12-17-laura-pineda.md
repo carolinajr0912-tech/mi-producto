@@ -1,5 +1,5 @@
 ---
-source: real
+source: synthetic
 participant: Laura Pineda
 role: Analista de mercadeo, Lácteos La Montañera (consumo masivo, 400 personas, Colombia)
 country: Colombia
