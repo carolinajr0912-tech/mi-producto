@@ -22,6 +22,23 @@
 - Las mensualidades tienen reglas distintas en cada sitio (horarios, cupos, tarifas por vehículo); un error de conciliación genera reclamos y riesgo de perder el contrato con el operador.
 - No tiene datos de cuántos mensualistas querrían pagar por Flypass, así que no puede justificar la inversión ante su comité.
 - Teme que la comisión de Flypass sobre la mensualidad termine trasladándose al operador o al usuario y genere quejas en su soporte.
+- En muchos sitios el cupo del mensualista es informal ("de palabra", con lista de espera) y en portería no saben si alguien ya pagó; su plataforma recibe la queja aunque la regla la ponga el operador.
+
+## Evidencia de la encuesta (sintética, baja confianza)
+
+> La encuesta fue a conductores mensualistas, no a integradores: Carlos Mario no aparece en los datos.
+> Lo que sigue respalda de forma indirecta sus frustraciones. Fuente:
+> `evidence/surveys/respuestas_encuesta.csv` y `evidence/insights/2026-12-09-1923-encuesta-v2-mensualidades.md`
+> (`procedencia = synthetic`).
+
+- **Conciliación y estado del pago** (3 de 21 respuestas abiertas):
+  — R011: "la referencia de pago cambia y a veces no se si quedo bien aplicado, toca mandar el soporte por correo y esperar que respondan"
+  — R039: "el señor de la porteria a veces no sabe si ya pague"
+- **Reglas distintas por sitio y cupo informal:**
+  — R020: "el cupo es de palabra, si un dia me demoro se lo dan a otro porque hay lista de espera"
+  — R022: tras pagar tarde lo reubicaron en otro sótano durante unos dos meses.
+- **Rechazo de la comisión:** 26 de 31 prefieren seguir pagando como hoy antes que un débito Flypass de
+  $9.900 al mes; quienes lo aceptan ya son usuarios Flypass (5 de 5).
 
 ## Typical tasks
 

@@ -27,13 +27,17 @@ uso, así que este segmento no es usuario de Flypass.
 
 | Persona | Tipo | ¿Sufre el problema? |
 |---|---|---|
-| Andrés Felipe Restrepo | primary | No — paga por uso en centros comerciales |
+| Jorge Iván Mejía *(derivada, datos sintéticos, baja confianza)* | primary de esta oportunidad | Sí — paga en taquilla y se atrasa por el horario, no por olvido; le cobran recargo |
+| Andrés Felipe Restrepo | primary del pago por uso, no de esta oportunidad | No — paga por uso en centros comerciales |
 | Gloria Inés Cárdenas | secondary | No — parqueo ocasional en clínicas |
 | Carlos Mario Ospina | tertiary | No lo sufre, pero responde la viabilidad: decide si el integrador construye la integración |
 | Paola Andrea Gutiérrez | negative | No — flota empresarial, fuera de alcance |
+| Sandra Milena Toro *(derivada, datos sintéticos, baja confianza)* | negative para esta oportunidad | No — se la descuentan por nómina, "se cobra sola" |
 
-**Persona faltante:** el/la mensualista profesional que paga el parqueadero de su trabajo. Ninguna
-persona actual sufre este problema → `/generate-personas`.
+**Persona faltante (cubierta provisionalmente, 2026-12-10):** Jorge Iván Mejía se derivó de la encuesta
+sintética v2. Rehacerla con la encuesta y las entrevistas reales. Ojo: los datos sintéticos apuntan a que el
+dolor está en quien **paga en taquilla sin nómina** (comercial o institucional), no en todo mensualista del
+lugar de trabajo — el segmento de arriba no se ha cambiado mientras los datos sean sintéticos.
 
 ## Señales
 

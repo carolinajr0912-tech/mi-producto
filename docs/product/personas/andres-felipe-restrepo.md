@@ -3,7 +3,10 @@
 > "Mi tiempo vale más que $700. Lo que no perdono es quedarme atascado en la salida."
 
 - **Role:** gerente comercial en una empresa de distribución de consumo masivo; visita clientes y centros comerciales varias veces por semana
-- **Type:** primary
+- **Type:** primary — para el **pago por uso**. No es primary para la oportunidad de mensualidades: si
+  tuviera mensualidad como empleado de nómina, se la descontarían y no sufriría el problema (ver
+  [Sandra Milena Toro](sandra-milena-toro.md)); la primary de esa oportunidad es
+  [Jorge Iván Mejía](jorge-ivan-mejia.md).
 - **Age range:** 35–44
 - **Location:** Medellín, zona urbana (El Poblado / Envigado)
 - **Industry:** comercio y distribución
