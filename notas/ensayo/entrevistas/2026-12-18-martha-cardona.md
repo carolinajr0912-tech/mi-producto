@@ -1,5 +1,5 @@
 ---
-source: real
+source: synthetic
 participant: Martha Cardona
 role: Coordinadora de enfermería de urgencias, Clínica Santa Teresa del Valle (salud, 900 personas, Colombia)
 country: Colombia
