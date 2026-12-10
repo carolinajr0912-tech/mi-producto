@@ -73,13 +73,18 @@ survey: evidence/surveys/2026-12-08-1527-mensualidades-parqueadero.md
 
 ### G2 — Atrasos, olvidos y el cupo (10 min; ~4 si no recuerda ningún atraso)
 
-4. ¿Alguna vez el parqueadero te hizo saber que tenías la mensualidad pendiente, o pagaste más tarde
-   de lo normal? Cuéntame la vez más reciente.
+4. ¿Alguna vez el parqueadero te avisó, te cobró algo o no te dejó entrar por la mensualidad? ¿Y alguna
+   vez pagaste después de la fecha que ellos ponen? Cuéntame la vez más reciente.
    - Probe: ¿Cuándo fue? ¿Cómo te diste cuenta?
    - Probe: ¿Qué pasó cuando llegaste al parqueadero?
    - Probe: ¿Te cobraron algo adicional? ¿Cuánto?
+   - Probe: ¿Qué pensaste en ese momento?
    - Probe: ¿Por qué crees que pasó esa vez? *(no ofrecer opciones; si la respuesta es "se me olvidó",
      preguntar qué más estaba pasando ese mes)*
+   - Probe: ¿Cuándo tenías la plata disponible y cuándo pagaste? ¿Qué pasó entre esos dos días?
+   - Probe: ¿Hiciste algo distinto después de eso?
+   > **Causa mixta:** si aparecen fondos y olvido juntos, registra la secuencia (p. ej. "mixta: fondos →
+   > aplazó → olvidó"). Cuenta como olvido solo si la plata estaba disponible antes de la fecha límite.
    - Probe (si nunca le ha pasado): ¿Qué haces para que no pase? → haz la Q5 y pasa a G3 con ese
      hilo; los minutos que sobran de G2 se van a G3.
 5. ¿Sabes de alguien a quien le hayan bloqueado la entrada o quitado el cupo por no pagar a tiempo?
@@ -101,9 +106,11 @@ survey: evidence/surveys/2026-12-08-1527-mensualidades-parqueadero.md
 
 6. Además de la mensualidad, ¿qué otros pagos fijos de cada mes tienes que hacer tú?
    - Probe: ¿Hay alguno que tengas programado para que se pague solo? ¿Por qué ese sí y otros no?
-   - Probe: ¿La mensualidad del parqueadero se paga igual? ¿Alguna vez le preguntaste al parqueadero si
-     se podía? *(pide lo que hizo; "si se pudiera, ya lo tendría" es intención, no evidencia)*
-7. La última vez que se te pasó alguno de esos pagos fijos, ¿qué pasó? ¿Qué cambiaste después?
+   - Probe: ¿La mensualidad del parqueadero está entre los que se pagan solos? ¿Por qué no?
+     *(deja que el participante nombre el mecanismo; si dice "no se puede", pregunta: ¿cómo lo sabes,
+     alguna vez lo preguntaste? — "si se pudiera, ya lo tendría" es intención, no evidencia)*
+7. Aparte del parqueadero, ¿cuál fue la última vez que se te pasó un pago fijo? ¿Qué pasó y qué
+   cambiaste después?
    - Probe: ¿Alguna vez desactivaste un pago automático? ¿Qué pasó?
 8. Piensa en tus pagos del último mes: ¿en alguno pagaste un cobro adicional por hacerlo más fácil o
    más rápido? Cuéntame cuál.
@@ -208,3 +215,29 @@ comercial no junta 6 opt-ins, dejarlo explícito: con menos de 5 la lectura es d
   plan de reclutamiento.
 - **Límite:** la ruta de alguien que sí se atrasó y fue bloqueado no se probó; la wording no está
   validada con participantes reales.
+
+### 2026-12-08 — pretest 2 (cambios aplicados 2026-12-09)
+
+- **Persona:** participante ad hoc, no guardado en `personas/` porque ninguna persona actual tiene el
+  perfil: analista contable de 29 años en el centro de Medellín, paga por transferencia con comprobante
+  por WhatsApp y fue bloqueado en la talanquera en octubre (recargo de $20.000). Prueba la ruta del
+  atrasado, que el pretest 1 no cubrió. Duración de la simulación: ~33 min (G2 ~11).
+- **Qué funcionó de la ronda 1:** el seguimiento de la Q3 sacó una molestia nueva (no confirman el pago);
+  el probe "¿qué más estaba pasando ese mes?" separó olvido de flujo de caja; la espera en la Q1 dio una
+  medida vivida de escasez (dos meses en lista).
+- **Qué cambió:**
+  - Q4 ya no pregunta por "más tarde de lo normal", que excluía a los atrasados crónicos ("yo siempre
+    pago como el ocho"); pregunta por aviso, cobro o bloqueo y por pagar después de la fecha del
+    parqueadero.
+  - Q4 tiene un probe de fondos ("¿cuándo tenías la plata y cuándo pagaste?") y una regla para causas
+    mixtas: cuenta como olvido solo si la plata estaba disponible antes de la fecha.
+  - Q4 tiene probes de vivencia ("¿qué pensaste en ese momento?") y de cambio de conducta ("¿hiciste
+    algo distinto después?"); el "susto" solo apareció espontáneamente en el cierre.
+  - Q6: el probe ambiguo "¿le preguntaste si se podía?" pasó a "¿está entre los que se pagan solos?
+    ¿por qué no?", para que el participante nombre el mecanismo sin que el entrevistador mencione el
+    débito automático.
+  - Q7 pide un pago fijo *aparte del parqueadero*: antes repetía el episodio de la Q4.
+- **Lo que se dejó igual a propósito:** la nota de Flypass (no se activó en esta ronda, sigue sin
+  probarse), el cierre, los referidos y el plan de reclutamiento.
+- **Límite:** ninguna de las dos rondas probó la nota de Flypass con un atrasado ni la cuota de contraste
+  institucional (nómina); la wording sigue sin validar con participantes reales.
