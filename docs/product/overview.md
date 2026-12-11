@@ -1,6 +1,7 @@
 # Flypass parqueaderos
 
 mode: existing · commercial
+version: 2 (2026-12-10) · la V1 está en el commit e545239
 
 Flypass parqueaderos es un servicio de movilidad que permite salir de un parqueadero sin hacer fila,
 con pago por uso y sin contacto. Al entrar, el usuario recibe una notificación push de servicio en curso;
@@ -30,6 +31,12 @@ producto se popularizó primero.
 - Aumentar la transaccionalidad: que los usuarios actuales usen Flypass siempre que parquean y sepan que
   ya está en otros formatos comerciales e institucionales.
 - Mensualidades: hoy el producto es solo pago por uso, y hay personas que pagan su parqueadero por mes.
+  Explorado el 2026-12-10: cuatro alternativas van a testeo
+  ([solutions.md](opportunities/mensualidades-parqueadero/solutions.md)).
+- Factura con NIT (posible oportunidad, sin enmarcar): 6 de 12 mensualistas entrevistados necesitan la
+  factura a nombre de su empresa y la reciben tarde o mal; 4 tuvieron pérdidas concretas
+  [docs/product/evidence/insights/2026-12-10-1837-entrevistas-mensualidades.md]. Flypass ya entrega
+  factura electrónica en ≤ 10 minutos.
 
 ## Creencias no verificadas
 
@@ -45,11 +52,16 @@ Ordenadas por impacto × incertidumbre — la primera es la siguiente a atacar.
    para asegurarlo. — señal secundaria, sin estado: en las universidades revisadas la mensualidad se cobra
    por descuento de nómina, sin mora ni pérdida de cupo por pago tardío; no aplica a parqueaderos
    comerciales [docs/product/evidence/research/2026-12-08-1428-investigacion-mercado-flypass.md] (2026-12-08)
-   — weakened by docs/product/evidence/insights/2026-12-09-1945-entrevistas-ensayo-v2-mensualidades.md (2026-12-09)
+   — weakened by docs/product/evidence/insights/2026-12-10-1837-entrevistas-mensualidades.md (2026-12-09;
+   ruta actualizada el 2026-12-10: el archivo se renombró y su procedencia pasó a `real`)
 4. [opportunity: mensualidades-parqueadero] [value] Los profesionales que pagan mensualidad en un
    parqueadero comercial o de terceros cerca de su trabajo (sin descuento por nómina) han pagado tarde o
    temido perder su cupo por olvido al menos una vez en el último año, y lo viven como un riesgo
    suficiente para registrarse en Flypass y dejar un medio de pago para asegurarlo.
+   — weakened by docs/product/evidence/insights/2026-12-10-1837-entrevistas-mensualidades.md (2026-12-10):
+   7 de 10 comerciales pagaron tarde, pero solo 2 de 7 por olvido (3 por liquidez); el temor a perder el
+   cupo aparece solo donde hubo lista de espera. Que el riesgo baste para registrarse en Flypass sigue sin
+   probarse.
 5. [product] [value] Los usuarios actuales no usan Flypass en universidades, clínicas, hoteles u otros
    formatos principalmente porque no saben que está disponible allí — no porque prefieran pagar de otra
    forma ni porque no frecuenten esos lugares.
@@ -62,3 +74,24 @@ Ordenadas por impacto × incertidumbre — la primera es la siguiente a atacar.
    comisión no es la causa principal de abandono.
 9. [product] [value] Los usuarios eligen Flypass sobre todo para ahorrar tiempo y no hacer fila al salir,
    y quienes aprendieron a usarlo en centros comerciales son quienes más lo recomiendan.
+10. [feature: pago-mensualidad-app] [value] Al menos el 15 % de los mensualistas de The Parking que pagan
+    en taquilla o por link y no tienen Flypass se registra y paga una mensualidad por la app cuando se le
+    ofrece.
+11. [feature: pago-mensualidad-app] [feasibility] El pago manual y el cobro automático opcional, con cargo
+    a tarjeta de crédito además del saldo, se construyen como un solo desarrollo dentro de un mes y $30 M.
+12. [feature: politica-operador-pago-flexible] [value] Con pago fuera de taquilla y días de gracia, los
+    atrasos con recargo o bloqueo no caen de forma visible frente a hoy.
+13. [feature: recordatorio-corte] [value] Los mensualistas sin Flypass se registran en Flypass para
+    recibir un recordatorio del corte.
+14. [feature: red-seguridad-talanquera] [viability] Los dueños de los parqueaderos de The Parking aceptan
+    no bloquear al mensualista vencido y cobrarle por uso vía Flypass.
+
+## Cambios en la V2 (2026-12-10)
+
+- Creencia 4 anotada como `weakened` con las 12 entrevistas reales: el olvido explica 2 de 7 atrasos.
+- Creencia 3: se actualiza la ruta de su evidencia (archivo renombrado; procedencia pasó a `real`).
+- Se registran las creencias 10 a 14: la más riesgosa de cada alternativa que va a testeo, de
+  [solutions.md](opportunities/mensualidades-parqueadero/solutions.md). Quedan al final, sin reordenar
+  por impacto × incertidumbre.
+- Apuestas en mente: se enlaza la exploración de mensualidades y se agrega la factura con NIT como
+  posible oportunidad.

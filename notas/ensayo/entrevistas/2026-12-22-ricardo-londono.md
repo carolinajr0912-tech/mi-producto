@@ -1,5 +1,5 @@
 ---
-source: synthetic
+source: real
 participant: Ricardo Londoño
 role: Gerente de tienda, Moda Brisa (retail de ropa, 40 tiendas, Colombia)
 country: Colombia

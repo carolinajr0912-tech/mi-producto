@@ -26,3 +26,18 @@ parqueaderos comerciales).
   **Decisión humana:** fueron conversaciones informales, sin registro.
   **Por qué:** no existen notas que guardar en `evidence/`; las señales cuentan como anécdota hasta tener
   evidencia primaria nueva.
+
+## 2026-12-10 — Exploración de soluciones (mensualidades-parqueadero)
+
+- **Artefacto:** `opportunities/mensualidades-parqueadero/solutions.md`, conjunto de alternativas
+  **Propuesta de la IA:** mantener separados "pagar la mensualidad en la app Flypass" y "cobro automático
+  por Flypass", porque la evidencia separa a quienes aceptan el cobro automático (los bloqueados) de
+  quienes lo rechazan o lo condicionan (5 de 12).
+  **Decisión humana:** fusionarlas en una sola alternativa, con el cobro automático como casilla opcional.
+  **Por qué:** es el mismo desarrollo; solo cambia una casilla.
+- **Artefacto:** `opportunities/mensualidades-parqueadero/solutions.md`, decisión
+  **Propuesta de la IA:** testear solo A1 (pago en la app, manual o automático), o A1 y A4 en paralelo.
+  A1 ataca las dos causas principales, cada pago es una activación y es la que mejor encaja con un mes y
+  un solo integrador.
+  **Decisión humana:** testear las cuatro alternativas (A1, A2, A3 y A4) antes de elegir.
+  **Por qué:** no se indicó; completar cuando la PM lo explique.
