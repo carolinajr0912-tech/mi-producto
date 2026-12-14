@@ -3,7 +3,7 @@ created: 2026-12-10 19:46
 opportunity: mensualidades-parqueadero
 status: testing-several
 chosen: pago-mensualidad-app, politica-operador-pago-flexible, recordatorio-corte, red-seguridad-talanquera
-tests:
+tests: docs/product/opportunities/mensualidades-parqueadero/solution-tests.md
 ---
 
 # Soluciones para: Mensualistas que se atrasan en el pago y arriesgan su cupo
@@ -89,7 +89,7 @@ parqueaderos con lista de espera. Reemplaza el bloqueo y la negociación en port
 | A1 `pago-mensualidad-app` | `mixed`: pain evidenced, relief not tested. Cubre el horario de la taquilla (8 de 13, encuesta, `synthetic`; 2 de 3 de taquilla pagaron tarde, entrevistas, `real`) y la ausencia o el olvido. Los 2 bloqueados pidieron dejar la tarjeta inscrita y el operador se la negó (`real`). Es lo más cercano a una reacción a la solución, pero fue un pedido, no una reacción. Que el automático sea opcional respeta a los 5 de 12 que lo rechazan o lo condicionan (`real`) | `to check with tech`. La PM lo considera un mismo desarrollo con una casilla, pero tecnología no lo ha confirmado. El cobro automático choca con el saldo prepagado que exige el producto ([overview](../../overview.md)); cobrar a tarjeta de crédito no está confirmado. Encaja con lo que exige el brief: un solo integrador, conciliación diaria y estado actualizado el mismo día | `mixed`. Cada pago exige registrarse y dejar un medio de pago, que es la activación que se busca ([overview](../../overview.md)). Tomás y Ricardo ya pagan por comodidad; Gustavo rechaza lo automático (`real`). El débito de $9.900 convenció a 0 de 7 atrasados sin tag (`synthetic`) | De los mensualistas de The Parking que pagan en taquilla o por link y no tienen Flypass, al menos el 15 % se registra y paga una mensualidad por la app cuando se le ofrece |
 | A2 `politica-operador-pago-flexible` | `mixed`: iguala la línea base, el aviso humano con el que nadie fue bloqueado (`real`). No resuelve la liquidez (3 de 7, `real`) | `unknown`: depende de que los dueños acepten; el brief dice que en algunos casos hay que negociar | `weak`: no trae usuarios a Flypass | Si el operador acepta pagos fuera de taquilla y da días de gracia, los atrasos con recargo o bloqueo no caen de forma visible frente a hoy. Si la creencia es falsa y sí caen, el problema se resuelve sin Flypass |
 | A3 `recordatorio-corte` | `weak`: el olvido explica 2 de 7 atrasos reales y no abre la taquilla ni resuelve la liquidez. Ricardo pide "un mensaje el cuatro" e Isabel pide WhatsApp (`real`) | `mixed`: es lo más simple, pero necesita que The Parking comparta mensualistas y fechas de corte (`assumption`) | `weak`: sin pago no hay medio de pago que dejar, así que la activación queda floja (`assumption`) | Los mensualistas sin Flypass se registran en Flypass para recibir un recordatorio del corte |
-| A4 `red-seguridad-talanquera` | `mixed`: 4 de 4 con lista de espera de 3 meses o más tuvieron consecuencia y miedo (`real`). Pero el recargo es la consecuencia más común (5 de 13, `synthetic`), no el bloqueo | `to check with tech`. El cobro por uso a la salida ya existe ([overview](../../overview.md)); reconocer al mensualista vencido y prorratear no | `mixed`: para tener la red hay que activar la cuenta, pero solo pesa en parqueaderos con lista de espera, cuya proporción se desconoce | Los dueños aceptan no bloquear al mensualista vencido y cobrarle por uso vía Flypass, aunque el bloqueo sea hoy su herramienta de cobro |
+| A4 `red-seguridad-talanquera` | `mixed`: pain evidenced, relief not tested. 4 de 4 con lista de espera de 3 meses o más tuvieron consecuencia y miedo (`real`). Pero el recargo es la consecuencia más común (5 de 13, `synthetic`), no el bloqueo | `to check with tech`. El cobro por uso a la salida ya existe ([overview](../../overview.md)); reconocer al mensualista vencido y prorratear no | `mixed`: para tener la red hay que activar la cuenta, pero solo pesa en parqueaderos con lista de espera, cuya proporción se desconoce | Los dueños aceptan no bloquear al mensualista vencido y cobrarle por uso vía Flypass, aunque el bloqueo sea hoy su herramienta de cobro |
 
 Ninguna celda de valor pasa de `mixed`: toda la evidencia trata del problema, y nadie ha reaccionado
 todavía a una de estas soluciones. A1, A2 y A4 dependen además de la creencia 6 del overview, que The
@@ -110,18 +110,9 @@ rechazan. También queda en `corrections.md`.
 
 ## Qué hay que testear
 
-- **A1:** "al menos el 15 % de los mensualistas sin Flypass se registra y paga una mensualidad por la app
-  cuando se le ofrece". Es la que la mata porque, sin registro de usuarios nuevos, no hay adquisición, que
-  es el resultado del brief. Medir también cuántos marcan la casilla de cobro automático: dice cuánto
-  pesa el olvido frente a la taquilla.
-- **A2:** "con pago fuera de taquilla y días de gracia, los atrasos con consecuencia no caen". Si caen, el
-  problema se resuelve sin Flypass y las alternativas de software pierden su razón.
-- **A3:** "los mensualistas sin Flypass se registran para recibir un recordatorio". Sin registro, el
-  recordatorio no mueve la adquisición, aunque evite atrasos.
-- **A4:** "los dueños aceptan no bloquear al vencido". Sin esa aceptación no hay producto, y es lo que
-  contradice el incentivo actual del operador.
-
-Los tests se diseñan en `/design-solution-tests`.
+Diseñado el 2026-12-14 en [solution-tests.md](solution-tests.md): T1 (A1, puerta falsa), T2 (A3, puerta
+falsa en el mismo envío), T3 (A2, conversación con The Parking y los dueños; prueba la viabilidad antes
+que el valor), T4 (A4, conversación con los dueños) y T5 (A1, consulta técnica de alcance).
 
 ## Propuestas de valor
 
