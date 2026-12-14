@@ -2,7 +2,7 @@
 created: 2026-12-14 11:13
 opportunity: mensualidades-parqueadero
 solutions: docs/product/opportunities/mensualidades-parqueadero/solutions.md
-status: designed
+status: ready
 ---
 
 # Pruebas de solución para: Mensualistas que se atrasan en el pago y arriesgan su cupo
@@ -22,7 +22,7 @@ envíe el mensaje de T1 y T2 en el próximo corte.
 
 ## T1. pago-mensualidad-app: puerta falsa "paga tu mensualidad en la app"
 
-- **Test status:** designed
+- **Test status:** ready
 - **Designed:** 2026-12-14
 - **Belief under test:** "[feature: pago-mensualidad-app] [value] Al menos el 15 % de los mensualistas
   de The Parking que pagan en taquilla o por link y no tienen Flypass se registra y paga una
@@ -46,7 +46,13 @@ envíe el mensaje de T1 y T2 en el próximo corte.
   entregados, clics, registros iniciados, registros con medio de pago, casillas de cobro automático
   marcadas. Queda fuera a propósito: el pago real, la comisión y el precio (la comisión es la
   creencia 2, otra prueba) y cualquier mención de A3.
-- **Material:** *(lo agrega /build-solution-test)*
+- **Material:** [materials/t1-pago-mensualidad-app/](materials/t1-pago-mensualidad-app/)
+  — [mensaje del grupo A](materials/t1-pago-mensualidad-app/mensaje-grupo-a.md) ·
+  [página de oferta](materials/t1-pago-mensualidad-app/pagina-oferta.html) ·
+  [pantalla de cierre](materials/t1-pago-mensualidad-app/pantalla-cierre.md) ·
+  [instrucciones de envío, T1 y T2](materials/t1-pago-mensualidad-app/instrucciones-envio.md) ·
+  [hoja de captura](materials/t1-pago-mensualidad-app/hoja-captura.md). Antes de enviar, tecnología
+  confirma que el onboarding guarda `origen`, `grupo` y `cobro_auto` y muestra la pantalla de cierre.
 - **Duration:** un ciclo de corte: envío unos 5 días antes del corte, ventana abierta hasta el día del
   corte, y una semana para consolidar.
 - **Signal and threshold:** registros con medio de pago desde el link del grupo A ÷ mensajes
@@ -61,7 +67,7 @@ envíe el mensaje de T1 y T2 en el próximo corte.
 
 ## T2. recordatorio-corte: puerta falsa "recibe un recordatorio antes del corte"
 
-- **Test status:** designed
+- **Test status:** ready
 - **Designed:** 2026-12-14
 - **Belief under test:** "[feature: recordatorio-corte] [value] Los mensualistas sin Flypass se
   registran en Flypass para recibir un recordatorio del corte." (overview, creencia 13)
@@ -76,7 +82,12 @@ envíe el mensaje de T1 y T2 en el próximo corte.
   página de oferta con el link al onboarding, marcado con el código del grupo; (3) la pantalla de
   cierre; (4) la misma hoja de captura que T1, sin la casilla de cobro automático. Queda fuera a
   propósito: cualquier pago y cualquier mención de A1.
-- **Material:** *(lo agrega /build-solution-test)*
+- **Material:** [materials/t2-recordatorio-corte/](materials/t2-recordatorio-corte/)
+  — [mensaje del grupo B](materials/t2-recordatorio-corte/mensaje-grupo-b.md) ·
+  [página de oferta](materials/t2-recordatorio-corte/pagina-oferta.html) ·
+  [pantalla de cierre](materials/t2-recordatorio-corte/pantalla-cierre.md) ·
+  [hoja de captura](materials/t2-recordatorio-corte/hoja-captura.md). El envío sigue las
+  [instrucciones de T1](materials/t1-pago-mensualidad-app/instrucciones-envio.md).
 - **Duration:** igual que T1, en el mismo ciclo.
 - **Signal and threshold:** registros con medio de pago desde el link del grupo B ÷ mensajes
   entregados al grupo B. Umbral: **≥ 15 %**, la misma vara que A1, porque el resultado buscado es el
@@ -90,7 +101,7 @@ envíe el mensaje de T1 y T2 en el próximo corte.
 
 ## T3. politica-operador-pago-flexible: conversación con The Parking y los dueños
 
-- **Test status:** designed
+- **Test status:** ready
 - **Designed:** 2026-12-14
 - **Belief under test:** "[feature: politica-operador-pago-flexible] [viability] The Parking y al menos
   un dueño de su cartera aceptan aplicar, en al menos un parqueadero, el pago fuera de taquilla y días
@@ -103,13 +114,18 @@ envíe el mensaje de T1 y T2 en el próximo corte.
   recargo o el bloqueo. Al final se pide un compromiso: aplicarla en un parqueadero durante el próximo
   ciclo, con fecha.
 - **With whom:** quien decide en The Parking (gerencia u operaciones) y 3 dueños de su cartera, al
-  menos uno con lista de espera. Los contacta The Parking.
+  menos uno con lista de espera. A los dueños los contacta Flypass, en su propio nombre: The Parking
+  es el aliado tecnológico y no aparece ante ellos. La reunión con The Parking se agenda directamente.
 - **Material needed:** (1) un guion corto con la propuesta concreta y la pregunta de compromiso al
   final; (2) una hoja de una página con la propuesta para dejarles; (3) una hoja de captura por
   persona: acepta, acepta con condiciones (cuáles) o rechaza (por qué), y el compromiso con fecha y
   parqueadero. Queda fuera a propósito: Flypass como canal de pago, para que la respuesta sea sobre la
   política y no sobre Flypass.
-- **Material:** *(lo agrega /build-solution-test)*
+- **Material:** [materials/t3-politica-operador-pago-flexible/](materials/t3-politica-operador-pago-flexible/)
+  — [guion](materials/t3-politica-operador-pago-flexible/guion.md) ·
+  [hoja de propuesta](materials/t3-politica-operador-pago-flexible/hoja-propuesta.md) ·
+  [hoja de captura](materials/t3-politica-operador-pago-flexible/hoja-captura.md) ·
+  [mensaje de convocatoria](materials/t3-politica-operador-pago-flexible/mensaje-convocatoria.md)
 - **Duration:** una semana, la del 2026-12-15.
 - **Signal and threshold:** compromiso con fecha, no "nos parece bien". Umbral: **The Parking y al
   menos 1 de 3 dueños se comprometen** a aplicarla en al menos un parqueadero durante el próximo
@@ -124,7 +140,7 @@ envíe el mensaje de T1 y T2 en el próximo corte.
 
 ## T4. red-seguridad-talanquera: conversación con The Parking y los dueños
 
-- **Test status:** designed
+- **Test status:** ready
 - **Designed:** 2026-12-14
 - **Belief under test:** "[feature: red-seguridad-talanquera] [viability] Los dueños de los
   parqueaderos de The Parking aceptan no bloquear al mensualista vencido y cobrarle por uso vía
@@ -141,7 +157,10 @@ envíe el mensaje de T1 y T2 en el próximo corte.
   mensualista vencido 5 días y la pregunta de compromiso; (2) una hoja de captura por dueño: acepta,
   acepta con condiciones (cuáles) o rechaza (por qué), y si su parqueadero tiene lista de espera.
   Queda fuera a propósito: el prorrateo de la mensualidad, para no abrir dos mecanismos.
-- **Material:** *(lo agrega /build-solution-test)*
+- **Material:** [materials/t4-red-seguridad-talanquera/](materials/t4-red-seguridad-talanquera/)
+  — [bloque del guion](materials/t4-red-seguridad-talanquera/bloque-guion.md) ·
+  [hoja de captura](materials/t4-red-seguridad-talanquera/hoja-captura.md). La convocatoria es la
+  [de T3](materials/t3-politica-operador-pago-flexible/mensaje-convocatoria.md): misma reunión.
 - **Duration:** la misma semana que T3.
 - **Signal and threshold:** aceptación explícita de probarla en un parqueadero. Umbral: **al menos 2
   de 3 dueños aceptan**, y al menos uno de ellos tiene lista de espera.
@@ -156,7 +175,7 @@ envíe el mensaje de T1 y T2 en el próximo corte.
 
 ## T5. pago-mensualidad-app: consulta técnica de alcance
 
-- **Test status:** designed
+- **Test status:** ready
 - **Designed:** 2026-12-14
 - **Belief under test:** "[feature: pago-mensualidad-app] [feasibility] El pago manual y el cobro
   automático opcional, con cargo a tarjeta de crédito además del saldo, se construyen como un solo
@@ -171,7 +190,10 @@ envíe el mensaje de T1 y T2 en el próximo corte.
 - **Material needed:** una ficha de alcance de una página con las cuatro piezas, las restricciones del
   brief (un mes, $30 M, un integrador, conciliación diaria) y una tabla para la estimación por pieza.
   Queda fuera a propósito: el diseño de pantallas.
-- **Material:** *(lo agrega /build-solution-test)*
+- **Material:** [materials/t5-pago-mensualidad-app/](materials/t5-pago-mensualidad-app/)
+  — [ficha de alcance](materials/t5-pago-mensualidad-app/ficha-alcance.md) ·
+  [hoja de captura y consolidado](materials/t5-pago-mensualidad-app/hoja-captura.md) ·
+  [mensaje de solicitud](materials/t5-pago-mensualidad-app/mensaje-solicitud.md)
 - **Duration:** una semana, la del 2026-12-15.
 - **Signal and threshold:** estimación total de (a) + (b) + (c) + (d). Umbral: **≤ 4 semanas
   calendario y ≤ $30 M**, incluida la integración de The Parking.

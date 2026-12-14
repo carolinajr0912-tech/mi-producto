@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recibe un recordatorio antes del corte</title>
+<!--
+  T2 · Página de oferta del grupo B (fake door).
+  Para tecnología:
+  - El link del mensaje llega con ?grupo=B&parqueadero=<nombre del parqueadero>. Registre cada visita
+    con el código del grupo: es el dato "clics". El nombre del parqueadero solo se muestra en el título;
+    The Parking no aparece ante el mensualista.
+  - El botón lleva al onboarding real de Flypass con: origen=mensualidad y grupo=B. El onboarding debe
+    guardar esos dos valores en el registro, para contar "registros iniciados" y "registros con medio
+    de pago" por grupo.
+  - Al terminar el onboarding con origen=mensualidad y grupo=B, mostrar la pantalla de cierre de T2
+    (pantalla-cierre.md de esta carpeta).
+  - Reemplace ONBOARDING_URL por la URL real del onboarding.
+-->
+<style>
+  :root { --ink:#1d2330; --muted:#5b6474; --line:#d9dde4; --accent:#0a5bd3; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  main { max-width:440px; margin:0 auto; padding:32px 20px 48px; }
+  h1 { font-size:1.6rem; line-height:1.25; margin:0 0 12px; }
+  p.lead { color:var(--muted); margin:0 0 24px; }
+  ul { list-style:none; padding:0; margin:0 0 28px; }
+  li { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  li strong { display:block; }
+  a.cta { display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:16px; border-radius:10px; font-size:1.05rem; }
+  a.cta:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+  p.foot { color:var(--muted); font-size:.9rem; margin-top:16px; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Recibe un aviso antes del corte de tu mensualidad en <span class="pq">tu parqueadero</span></h1>
+  <p class="lead">Para que la fecha de corte no se te pase.</p>
+
+  <ul>
+    <li><strong>Unos días antes de cada corte</strong>Te llega el aviso por WhatsApp o como notificación en la app Flypass.</li>
+  </ul>
+
+  <a class="cta" id="cta" href="#">Crear mi cuenta Flypass</a>
+  <p class="foot">Para recibir el recordatorio necesitas una cuenta Flypass.</p>
+</main>
+<script>
+  var ONBOARDING_URL = "https://ONBOARDING_URL";
+  var q = new URLSearchParams(location.search);
+  var grupo = q.get("grupo") || "B";
+  var pq = q.get("parqueadero");
+  if (pq) document.querySelector(".pq").textContent = pq;
+  document.getElementById("cta").addEventListener("click", function (e) {
+    e.preventDefault();
+    var p = new URLSearchParams({ origen: "mensualidad", grupo: grupo });
+    location.href = ONBOARDING_URL + "?" + p.toString();
+  });
+</script>
+</body>
+</html>
