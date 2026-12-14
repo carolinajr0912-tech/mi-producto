@@ -1,5 +1,5 @@
 ---
-source: synthetic
+source: real
 participant: Camilo Gaviria
 role: Representante de ventas senior, Laboratorios Farmanova (farmacéutico, 650 personas, Colombia y Ecuador)
 country: Colombia

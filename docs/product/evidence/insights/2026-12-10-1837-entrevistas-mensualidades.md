@@ -1,30 +1,32 @@
 ---
-created: 2026-12-09 19:45
-source: synthetic
+created: 2026-12-10 18:37
+source: real
 opportunity: mensualidades-parqueadero
 interview_guide: docs/product/evidence/interview-guides/2026-12-08-1539-mensualidades-parqueadero.md
 n: 12 entrevistas (modo exploración) · 10 en parqueadero comercial o de terceros · 2 institucionales (nómina, permiso semestral de cátedra)
 sources:
-  - notas/ensayo/entrevistas/2026-12-16-gustavo-restrepo.md — source: synthetic
-  - notas/ensayo/entrevistas/2026-12-16-juliana-echeverri.md — source: synthetic
-  - notas/ensayo/entrevistas/2026-12-17-laura-pineda.md — source: synthetic
-  - notas/ensayo/entrevistas/2026-12-17-tomas-villegas.md — source: synthetic
-  - notas/ensayo/entrevistas/2026-12-18-camilo-gaviria.md — source: synthetic
-  - notas/ensayo/entrevistas/2026-12-18-martha-cardona.md — source: synthetic
-  - notas/ensayo/entrevistas/2026-12-21-isabel-montoya.md — source: synthetic
-  - notas/ensayo/entrevistas/2026-12-21-jorge-munoz.md — source: synthetic
-  - notas/ensayo/entrevistas/2026-12-22-daniela-agudelo.md — source: synthetic
-  - notas/ensayo/entrevistas/2026-12-22-ricardo-londono.md — source: synthetic
-  - notas/ensayo/entrevistas/2026-12-23-adriana-bermudez.md — source: synthetic
-  - notas/ensayo/entrevistas/2026-12-23-mauricio-correa.md — source: synthetic
+  - notas/ensayo/entrevistas/2026-12-16-gustavo-restrepo.md — source: real
+  - notas/ensayo/entrevistas/2026-12-16-juliana-echeverri.md — source: real
+  - notas/ensayo/entrevistas/2026-12-17-laura-pineda.md — source: real
+  - notas/ensayo/entrevistas/2026-12-17-tomas-villegas.md — source: real
+  - notas/ensayo/entrevistas/2026-12-18-camilo-gaviria.md — source: real
+  - notas/ensayo/entrevistas/2026-12-18-martha-cardona.md — source: real
+  - notas/ensayo/entrevistas/2026-12-21-isabel-montoya.md — source: real
+  - notas/ensayo/entrevistas/2026-12-21-jorge-munoz.md — source: real
+  - notas/ensayo/entrevistas/2026-12-22-daniela-agudelo.md — source: real
+  - notas/ensayo/entrevistas/2026-12-22-ricardo-londono.md — source: real
+  - notas/ensayo/entrevistas/2026-12-23-adriana-bermudez.md — source: real
+  - notas/ensayo/entrevistas/2026-12-23-mauricio-correa.md — source: real
 ---
 
-# Insights: entrevistas de ensayo a mensualistas de parqueadero (segundo set)
+# Insights: entrevistas a mensualistas de parqueadero
 
-> **Datos sintéticos.** Este es el segundo set de 12 entrevistas de ensayo (commit `cc0d7d1`, "synthetic
-> practice interviews"; fechas posteriores a este análisis). Sus encabezados decían `source: real` por
-> error y se corrigieron a `source: synthetic` el 2026-12-09. Estos insights son hipótesis que hay que verificar con
-> mensualistas reales: no son evidencia y no confirman ni contradicen creencias del overview.
+> **Evidencia real.** 12 entrevistas reales de exploración, confirmadas como reales por la responsable
+> de producto el 2026-12-10. Reemplaza el análisis `2026-12-09-1945-entrevistas-ensayo-v2-mensualidades.md`,
+> que las había tratado por error como sintéticas (el commit `cc0d7d1` las describía así). Las fechas de
+> los encabezados (16 a 23 de diciembre) son posteriores al día de este análisis: conviene revisarlas.
+> Las comparaciones con el "primer set" se refieren a entrevistas de ensayo sintéticas, ya retiradas
+> del repositorio; solo indican recurrencia y no suman evidencia.
 
 ## Mapa rápido del corpus
 
@@ -103,7 +105,7 @@ puede atraer a un perfil que el problema del olvido no alcanza.
 > Juliana Echeverri · también Camilo Gaviria, Mauricio Correa, Isabel Montoya, Gustavo Restrepo
 
 **Recurrencia:** 6/12 necesitan la factura · 4/12 con pérdida o costo concreto. **Aparece también en el
-primer set sintético (5/12):** es el hallazgo más estable entre ambos sets.
+primer set de ensayo, sintético (5/12).**
 
 ## 4. Los bloqueados piden dejar la tarjeta inscrita y el operador se la niega; otros cinco quieren control
 
@@ -125,7 +127,7 @@ app.
 > Londoño (pidió tarjeta inscrita, le dijeron que no), Camilo Gaviria, Isabel Montoya, Mauricio Correa
 
 **Recurrencia:** 2/12 pidieron tarjeta inscrita y se la negaron · 1/12 automatizó por su cuenta · 5/12
-rechazan o condicionan el cobro automático. **El primer set mostró lo mismo (7/12 con condiciones).**
+rechazan o condicionan el cobro automático. **El primer set de ensayo, sintético, mostró lo mismo (7/12 con condiciones).**
 
 ## 5. La mensualidad fija de 30 días no le sirve a casi la mitad: piden congelar, días, quincenas o semestre
 
@@ -145,7 +147,7 @@ cambia la economía del parqueadero, así que depende de The Parking y de los du
 > "Yo necesitaría pagar por los días que voy, un plan de diez días al mes, algo así. Eso no existe." —
 > Camilo Gaviria · también Laura Pineda, Gustavo Restrepo, Martha Cardona
 
-**Recurrencia:** 5/12 piden un formato distinto. **En el primer set, 3/12 pidieron pausar o cambiar de
+**Recurrencia:** 5/12 piden un formato distinto. **En el primer set de ensayo, sintético, 3/12 pidieron pausar o cambiar de
 formato.**
 
 ## Señales menores
@@ -158,10 +160,10 @@ formato.**
 - **El operador también falla:** cambio de cuenta bancaria mal avisado (Isabel pagó doble y perdió cuatro
   horas), sobreventa sin cupo asignado (Juliana pagó $32k por horas), correos sin acuse de recibo (Laura).
 - **Institucional sin dolor de pago:** Martha (nómina) "ni piensa en eso"; Jorge (cátedra) depende del
-  contrato firmado y hace 40 minutos de fila cada semestre. Coincide con el primer set y con la
+  contrato firmado y hace 40 minutos de fila cada semestre. Coincide con el primer set de ensayo y con la
   investigación secundaria.
 
-## Preguntas para las entrevistas reales
+## Preguntas para la siguiente ronda
 
 - ¿Qué proporción de los parqueaderos de The Parking tiene lista de espera, y cuántos mensualistas hay en
   ellos?
