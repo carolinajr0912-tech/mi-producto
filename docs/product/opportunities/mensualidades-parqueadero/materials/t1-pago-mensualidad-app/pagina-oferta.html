@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paga tu mensualidad desde la app Flypass</title>
+<!--
+  T1 · Página de oferta del grupo A (fake door).
+  Para tecnología:
+  - El link del mensaje llega con ?grupo=A&parqueadero=<nombre del parqueadero>. Registre cada visita
+    con el código del grupo: es el dato "clics". El nombre del parqueadero solo se muestra en el título;
+    The Parking no aparece ante el mensualista.
+  - El botón lleva al onboarding real de Flypass con: origen=mensualidad, grupo=A y cobro_auto=si|no
+    (según la casilla). El onboarding debe guardar esos tres valores en el registro, para contar
+    "registros iniciados", "registros con medio de pago" y "casillas marcadas" por grupo.
+  - Al terminar el onboarding con origen=mensualidad, mostrar la pantalla de cierre (pantalla-cierre.md).
+  - Reemplace ONBOARDING_URL por la URL real del onboarding.
+-->
+<style>
+  :root { --ink:#1d2330; --muted:#5b6474; --line:#d9dde4; --accent:#0a5bd3; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  main { max-width:440px; margin:0 auto; padding:32px 20px 48px; }
+  h1 { font-size:1.6rem; line-height:1.25; margin:0 0 12px; }
+  p.lead { color:var(--muted); margin:0 0 24px; }
+  ul { list-style:none; padding:0; margin:0 0 28px; }
+  li { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  li strong { display:block; }
+  label.opt { display:flex; gap:12px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:24px; cursor:pointer; }
+  label.opt input { width:22px; height:22px; margin:2px 0 0; flex:none; }
+  label.opt small { display:block; color:var(--muted); }
+  a.cta { display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:16px; border-radius:10px; font-size:1.05rem; }
+  a.cta:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+  p.foot { color:var(--muted); font-size:.9rem; margin-top:16px; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Paga tu mensualidad de <span class="pq">tu parqueadero</span> desde la app Flypass</h1>
+  <p class="lead">Sin ir a la taquilla y sin depender de su horario.</p>
+
+  <ul>
+    <li><strong>A cualquier hora</strong>Pagas desde el celular cuando te quede bien.</li>
+  </ul>
+
+  <label class="opt">
+    <input type="checkbox" id="cobroAuto">
+    <span>Quiero que se cobre solo cada mes, con aviso previo
+      <small>Opcional. Puedes dejarlo sin marcar.</small></span>
+  </label>
+
+  <a class="cta" id="cta" href="#">Crear mi cuenta Flypass</a>
+  <p class="foot">Para pagar desde la app necesitas una cuenta Flypass con un medio de pago.</p>
+</main>
+<script>
+  var ONBOARDING_URL = "https://ONBOARDING_URL";
+  var q = new URLSearchParams(location.search);
+  var grupo = q.get("grupo") || "A";
+  var pq = q.get("parqueadero");
+  if (pq) document.querySelector(".pq").textContent = pq;
+  document.getElementById("cta").addEventListener("click", function (e) {
+    e.preventDefault();
+    var p = new URLSearchParams({
+      origen: "mensualidad",
+      grupo: grupo,
+      cobro_auto: document.getElementById("cobroAuto").checked ? "si" : "no"
+    });
+    location.href = ONBOARDING_URL + "?" + p.toString();
+  });
+</script>
+</body>
+</html>
