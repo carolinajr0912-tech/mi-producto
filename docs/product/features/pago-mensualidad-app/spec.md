@@ -62,8 +62,9 @@ ha pagado todavía una mensualidad por la app.
    comisión de $9.900 y el total.
 5. **Paga, o deja el cobro automático** — paga ahora con el saldo, a cualquier hora. Si quiere, activa el
    cobro automático: cada mes recibe un aviso unos días antes y el cobro sale del saldo.
-6. **Recibe la confirmación** — el pago queda confirmado en la app y le llegan al correo las facturas
-   electrónicas en máximo 10 minutos.
+6. **Recibe la confirmación y sus facturas** — el pago queda confirmado en la app y en máximo 10 minutos
+   le llegan al correo las dos facturas electrónicas a su nombre: la de la mensualidad y la de la
+   comisión. Es lo mismo que Flypass ya garantiza en el pago por uso.
 7. **Resultado** — ese mismo día el parqueadero lo tiene al día. Jorge Iván entra sin bloqueo y no tuvo
    que escaparse del trabajo ni ir el sábado a la taquilla. Aquí aterriza el valor.
 
@@ -100,8 +101,7 @@ Criterios de aceptación:
 - [ ] Caso borde: si el saldo no alcanza, no se hace ningún cobro parcial; la app muestra cuánto falta y
       ofrece recargar.
 - [ ] Caso borde: un período ya pagado no se puede volver a pagar.
-- [ ] Después del pago, la app muestra la confirmación y llegan al correo las facturas electrónicas en
-      máximo 10 minutos.
+- [ ] Después del pago, la app muestra la confirmación del pago.
 
 Trazabilidad: insight 1 y línea base de taquilla en
 [2026-12-10-1837](../../evidence/insights/2026-12-10-1837-entrevistas-mensualidades.md); propuesta de
@@ -137,12 +137,35 @@ Criterios de aceptación:
 Trazabilidad: restricción del brief (conciliación diaria, estado el mismo día); insight 1 (bloqueo de
 Tomás y Ricardo).
 
+### Recibir la factura electrónica a mi nombre
+
+Como Jorge Iván, quiero recibir a mi nombre la factura electrónica de la mensualidad y la de la comisión
+apenas pago, para tener el soporte del pago sin perseguir a nadie.
+
+Criterios de aceptación:
+- [ ] Por cada pago, manual o automático, se emiten dos facturas electrónicas: la de la mensualidad y la
+      de la comisión de $9.900.
+- [ ] Las dos facturas salen a nombre del usuario, con el nombre y el documento que registró en el
+      onboarding.
+- [ ] Las dos llegan al correo del usuario en máximo 10 minutos después del pago y quedan disponibles en
+      la app.
+- [ ] Caso borde: si la emisión de una factura falla, el pago sigue válido y el cupo queda al día; la app
+      avisa que la factura va en camino, y la factura se reemite y llega el mismo día.
+- [ ] Caso borde: si el usuario no tiene correo verificado, la app se lo pide antes del primer pago.
+
+Trazabilidad: propuesta de valor del producto ([overview](../../overview.md): facturas electrónicas de
+ambos cobros en máximo 10 minutos); restricción del brief (facturación electrónica garantizada al
+usuario); insight 3 en
+[2026-12-10-1837](../../evidence/insights/2026-12-10-1837-entrevistas-mensualidades.md) (6 de 12
+necesitan la factura y la reciben tarde o mal, `real`). Decisión de la PM del 2026-12-16: se garantiza
+desde el MVP.
+
 ## Fuera de alcance en esta versión
 
 - Cobro a tarjeta de crédito: solo saldo Flypass. No resuelve los atrasos por liquidez (3 de 7, `real`).
 - Que otra persona pague por el mensualista (por ejemplo, una asistente).
 - Pausar el cupo, paquetes de días o pago por quincena.
-- Factura a nombre del NIT de la empresa.
+- Factura a nombre del NIT de la empresa. La factura a nombre del usuario sí entra (ver historias).
 - Parqueaderos sin lista de espera, y otros integradores distintos de The Parking.
 - Registro web en el computador.
 - Ayuda del cajero en la taquilla (se observó en T1, no se probó).
@@ -154,7 +177,7 @@ tienen Flypass se registrarán con medio de pago y pagarán su mensualidad desde
 les cuesta un cupo que tardaron meses en conseguir y la taquilla tiene un horario que no es el suyo.
 
 Nos equivocamos si menos del 15 % de los mensualistas que reciben la oferta se registra con medio de pago
-antes del corte, o si menos del 60 % de los registrados paga su primera mensualidad por la app.
+antes del corte, o si menos del 40 % de los registrados paga su primera mensualidad por la app.
 
 ## Alternativas consideradas
 
@@ -172,8 +195,9 @@ Probado en: [solution-tests.md](../../opportunities/mensualidades-parqueadero/so
   `change`; aplica a la versión anterior, no a esta.
 - T6 puerta falsa, parqueaderos con lista de espera — `not run` · creencia 16 → riskiest belief
   `not tested (declared)`.
-- T5 consulta técnica de alcance — `not run` · creencia 11 → `not tested (declared)`. Esta spec quita
-  la pieza (c), el cobro a tarjeta de crédito.
+- T5 consulta técnica de alcance — `not run` · creencia 18 → `not tested (declared)`. Antes de correr,
+  T5 se ajustó a esta spec el 2026-12-16: suma la pieza (e), la factura electrónica a nombre del
+  usuario, y la tarjeta de crédito (c) queda como dato descriptivo.
 - El precio queda cubierto por T6: el 2026-12-16, antes del envío, su página de oferta pasó a mostrar
   la comisión de $9.900, así que la misma señal prueba también la creencia 17. Sigue `not run`.
 
@@ -196,9 +220,9 @@ Surgidos de esta spec (registrados el 2026-12-16):
   oferta, al menos el 15 % de los mensualistas de parqueaderos con lista de espera que no tienen Flypass
   se registra con medio de pago. *(creencia 17; señal en contra `synthetic`)*
 - [feature: pago-mensualidad-app] [feasibility] El pago manual y el cobro automático opcional con cargo
-  al saldo Flypass, con conciliación diaria con The Parking, se construyen en un mes y $30 M.
-  *(creencia 18; reemplaza a la 11 para esta versión)*
-- [feature: pago-mensualidad-app] [value] Al menos el 60 % de los mensualistas que se registran desde
+  al saldo Flypass, con conciliación diaria con The Parking y factura electrónica a nombre del usuario,
+  se construyen en un mes y $30 M. *(creencia 18; reemplaza a la 11 para esta versión)*
+- [feature: pago-mensualidad-app] [value] Al menos el 40 % de los mensualistas que se registran desde
   la oferta paga su primera mensualidad por la app, con cargo al saldo. *(creencia 19)*
 - [feature: pago-mensualidad-app] [usability] Quienes activan el cobro automático y tienen saldo por
   recarga, no débito automático, tienen saldo suficiente el día del cobro en al menos 9 de cada 10

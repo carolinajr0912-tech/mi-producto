@@ -11,8 +11,10 @@ de The Parking). **Owner: tech.**
 | (b) Cobro automático opcional | | | | | |
 | (c) Cargo a tarjeta de crédito | | | | | |
 | (d) Conciliación diaria | | | | | |
-| **Plazo de su parte, (a)+(b)+(c)+(d)** | | — | | — | |
-| **Plazo de su parte, solo (a)+(d)** | | — | | — | |
+| (e) Factura electrónica a nombre del usuario | | | | | |
+| **Plazo de su parte, todo (a)+(b)+(c)+(d)+(e)** | | — | | — | |
+| **Plazo de su parte, sin tarjeta (a)+(b)+(d)+(e)** | | — | | — | |
+| **Plazo de su parte, solo (a)+(d)+(e)** | | — | | — | |
 
 Quién estimó y fecha: Flypass ______ · The Parking ______
 
@@ -22,19 +24,20 @@ Quién estimó y fecha: Flypass ______ · The Parking ______
 - **Plazo total** = el mayor de los dos plazos de cada equipo, más las semanas en que un equipo queda
   esperando al otro según las dependencias cruzadas. Si una dependencia no dice desde qué semana, se
   suman los plazos de los dos equipos.
-- Lo mismo para **solo (a)+(d)**, con los costos de (a) y (d) y el plazo de "solo (a)+(d)".
+- Lo mismo para cada combinación, con los costos de sus piezas y el plazo que cada equipo dio para ella.
 
 | | Plazo total (semanas) | Costo total (COP) | ¿Cabe? (≤ 4 semanas **y** ≤ $30 M) |
 |---|---|---|---|
-| (a)+(b)+(c)+(d) | | | sí / no |
-| Solo (a)+(d) | | | sí / no |
+| Todo, (a)+(b)+(c)+(d)+(e) | | | sí / no |
+| Versión de la spec, (a)+(b)+(d)+(e) | | | sí / no |
+| Solo (a)+(d)+(e) | | | sí / no |
 
 ## 3. Resultado
 
 | Resultado | Regla |
 |---|---|
-| `continue` | las cuatro piezas caben |
-| `change` | solo caben (a)+(d): A1 sale primero en manual y el cobro automático pasa a una fase siguiente. Es otra versión, y el dato de la casilla en T1 queda como descriptivo |
-| `discard` | ni (a)+(d) caben |
+| `continue` | cabe la versión de la spec, (a)+(b)+(d)+(e). Si además cabe la tarjeta (c), queda como dato descriptivo: está fuera de alcance de la spec |
+| `change` | solo caben (a)+(d)+(e): A1 sale primero en manual y el cobro automático pasa a una fase siguiente. Es otra versión, y el dato de la casilla en T1 y T6 queda como descriptivo |
+| `discard` | ni (a)+(d)+(e) caben. La factura (e) no se negocia: sin ella no hay versión mínima |
 
 Resultado: ______

@@ -179,27 +179,36 @@ envíe el mensaje de T1 y T2 en el próximo corte.
 - **Designed:** 2026-12-14
 - **Belief under test:** "[feature: pago-mensualidad-app] [feasibility] El pago manual y el cobro
   automático opcional, con cargo a tarjeta de crédito además del saldo, se construyen como un solo
-  desarrollo dentro de un mes y $30 M." (overview, creencia 11)
+  desarrollo dentro de un mes y $30 M." (overview, creencia 11). Desde el 2026-12-16, antes de
+  correr, prueba la versión de la [spec](../../features/pago-mensualidad-app/spec.md): "[feature:
+  pago-mensualidad-app] [feasibility] El pago manual y el cobro automático opcional con cargo al saldo
+  Flypass, con conciliación diaria con The Parking y factura electrónica a nombre del usuario, se
+  construyen en un mes y $30 M." (overview, creencia 18). La 11 queda como dato descriptivo.
 - **Risk:** [feasibility]
 - **Test type:** technical-test
-- **What we do:** tecnología de Flypass y de The Parking estiman por separado cuatro piezas: (a) el
+- **What we do:** tecnología de Flypass y de The Parking estiman por separado cinco piezas: (a) el
   pago manual de la mensualidad en la app, (b) el cobro automático opcional, (c) el cargo a tarjeta de
-  crédito además del saldo y (d) la conciliación diaria con el estado actualizado el mismo día. Cada
-  pieza se estima en semanas calendario y en pesos, y se señalan sus dependencias.
+  crédito además del saldo, (d) la conciliación diaria con el estado actualizado el mismo día y (e) la
+  factura electrónica a nombre del usuario, de la mensualidad y de la comisión, en máximo 10 minutos
+  (agregada el 2026-12-16: la PM la exige desde el MVP). Cada pieza se estima en semanas calendario y
+  en pesos, y se señalan sus dependencias.
 - **With whom:** responsables técnicos de Flypass y de The Parking. **Owner: tech.**
-- **Material needed:** una ficha de alcance de una página con las cuatro piezas, las restricciones del
-  brief (un mes, $30 M, un integrador, conciliación diaria) y una tabla para la estimación por pieza.
+- **Material needed:** una ficha de alcance de una página con las cinco piezas, las restricciones del
+  brief (un mes, $30 M, un integrador, conciliación diaria, factura garantizada) y una tabla para la
+  estimación por pieza.
   Queda fuera a propósito: el diseño de pantallas.
 - **Material:** [materials/t5-pago-mensualidad-app/](materials/t5-pago-mensualidad-app/)
   — [ficha de alcance](materials/t5-pago-mensualidad-app/ficha-alcance.md) ·
   [hoja de captura y consolidado](materials/t5-pago-mensualidad-app/hoja-captura.md) ·
   [mensaje de solicitud](materials/t5-pago-mensualidad-app/mensaje-solicitud.md)
 - **Duration:** una semana, la del 2026-12-15.
-- **Signal and threshold:** estimación total de (a) + (b) + (c) + (d). Umbral: **≤ 4 semanas
-  calendario y ≤ $30 M**, incluida la integración de The Parking.
-- **Decision rule:** continue si las cuatro piezas caben · change si solo caben (a) + (d): A1 sale
-  primero en manual y el cobro automático pasa a una fase siguiente; es otra versión y el dato de la
-  casilla en T1 queda como descriptivo · discard si ni (a) + (d) caben.
+- **Signal and threshold:** estimación total de la versión de la spec, (a) + (b) + (d) + (e). Umbral:
+  **≤ 4 semanas calendario y ≤ $30 M**, incluida la integración de The Parking. Dato descriptivo, sin
+  umbral: si además cabe (c).
+- **Decision rule:** continue si (a) + (b) + (d) + (e) caben · change si solo caben (a) + (d) + (e):
+  A1 sale primero en manual y el cobro automático pasa a una fase siguiente; es otra versión y el dato
+  de la casilla en T1 y T6 queda como descriptivo · discard si ni (a) + (d) + (e) caben. La factura (e)
+  no se negocia.
 - **Expected provenance:** real
 - **Next step if it passes:** ready for spec, en cuanto T1 y su siguiente paso pasen.
 
@@ -264,7 +273,7 @@ versión: cambian el segmento y el flujo desde el computador.
 - **Expected provenance:** real
 - **Next step if it passes:** Wizard of Oz: cobrar una mensualidad real por Flypass a unos 20 de los
   registrados, con conciliación manual con The Parking, para medir el pago y no solo el registro
-  (creencia 19: al menos el 60 % de los registrados paga su primera mensualidad por la app).
+  (creencia 19: al menos el 40 % de los registrados paga su primera mensualidad por la app).
 
 ## Resultados
 

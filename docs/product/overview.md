@@ -71,8 +71,8 @@ Ordenadas por impacto × incertidumbre — la primera es la siguiente a atacar.
 17. [feature: pago-mensualidad-app] [viability] Con la comisión de $9.900 por mensualidad visible en la oferta, al menos el 15 % de los mensualistas de parqueaderos con lista de espera que no tienen Flypass se registra con medio de pago.
     — señal en contra: 0 de 7 atrasados sin tag eligieron un débito de $9.900 en la encuesta
     [docs/product/evidence/insights/2026-12-09-1923-encuesta-v2-mensualidades.md] (`synthetic`)
-18. [feature: pago-mensualidad-app] [feasibility] El pago manual y el cobro automático opcional con cargo al saldo Flypass, con conciliación diaria con The Parking, se construyen en un mes y $30 M. — reemplaza a la creencia 11 para la versión de la spec, sin tarjeta de crédito.
-19. [feature: pago-mensualidad-app] [value] Al menos el 60 % de los mensualistas que se registran desde la oferta paga su primera mensualidad por la app, con cargo al saldo.
+18. [feature: pago-mensualidad-app] [feasibility] El pago manual y el cobro automático opcional con cargo al saldo Flypass, con conciliación diaria con The Parking y factura electrónica a nombre del usuario, se construyen en un mes y $30 M. — reemplaza a la creencia 11 para la versión de la spec, sin tarjeta de crédito; la factura se agregó el 2026-12-16. Se prueba en T5.
+19. [feature: pago-mensualidad-app] [value] Al menos el 40 % de los mensualistas que se registran desde la oferta paga su primera mensualidad por la app, con cargo al saldo.
 20. [feature: pago-mensualidad-app] [usability] Quienes activan el cobro automático y tienen saldo por recarga, no débito automático, tienen saldo suficiente el día del cobro en al menos 9 de cada 10 cobros.
 
 ## Cambios en la V2 (2026-12-10)
