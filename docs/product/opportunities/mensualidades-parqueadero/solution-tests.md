@@ -2,7 +2,7 @@
 created: 2026-12-14 11:13
 opportunity: mensualidades-parqueadero
 solutions: docs/product/opportunities/mensualidades-parqueadero/solutions.md
-status: ready
+status: analyzed
 ---
 
 # Pruebas de solución para: Mensualistas que se atrasan en el pago y arriesgan su cupo
@@ -22,7 +22,7 @@ envíe el mensaje de T1 y T2 en el próximo corte.
 
 ## T1. pago-mensualidad-app: puerta falsa "paga tu mensualidad en la app"
 
-- **Test status:** ready
+- **Test status:** analyzed
 - **Designed:** 2026-12-14
 - **Belief under test:** "[feature: pago-mensualidad-app] [value] Al menos el 15 % de los mensualistas
   de The Parking que pagan en taquilla o por link y no tienen Flypass se registra y paga una
@@ -203,10 +203,97 @@ envíe el mensaje de T1 y T2 en el próximo corte.
 - **Expected provenance:** real
 - **Next step if it passes:** ready for spec, en cuanto T1 y su siguiente paso pasen.
 
+## T6. pago-mensualidad-app: puerta falsa en parqueaderos con lista de espera
+
+Segunda ronda de A1, la versión cambiada después de T1 (`change`). El resultado de T1 no aplica a esta
+versión: cambian el segmento y el flujo desde el computador.
+
+- **Test status:** ready
+- **Designed:** 2026-12-16
+- **Belief under test:** "[feature: pago-mensualidad-app] [value] En los parqueaderos de The Parking
+  con lista de espera, al menos el 15 % de los mensualistas que pagan en taquilla o por link y no
+  tienen Flypass se registra con medio de pago cuando se le ofrece pagar la mensualidad en la app, con
+  una oferta que desde el computador lo pasa al celular." (overview, creencia 16)
+- **Risk:** [value]
+- **Test type:** fake-door
+- **What we do:** el mismo mecanismo de T1. Unos 5 días antes del corte, The Parking envía por su canal
+  habitual (correo o WhatsApp) la oferta de pagar la mensualidad desde la app Flypass. El link lleva a
+  la página de oferta, con la casilla opcional de cobro automático, y luego al onboarding real. Al
+  terminar, la pantalla de cierre honesta dice que el pago en la app arranca más adelante. Cambia en
+  tres cosas:
+  1. **Segmento:** solo parqueaderos de The Parking con lista de espera.
+  2. **Computador:** si la página se abre en un computador, muestra un QR y ofrece enviar el link por
+     WhatsApp o SMS para seguir en el celular. No hay registro web.
+  3. **Sin ayuda en taquilla:** se le pide a The Parking que los cajeros no promuevan la oferta. Si
+     pasa igual, esos registros se cuentan aparte y el resultado se lee con y sin ellos.
+- **With whom:** mensualistas de los parqueaderos de The Parking con lista de espera que pagan en
+  taquilla o por link y no tienen cuenta Flypass. Quedan fuera Torre Caoba y Plaza Nogal, que ya
+  recibieron la oferta en T1. Mínimo 100 mensajes entregados; si un corte no alcanza, se suma el
+  siguiente con el mismo diseño. Con menos de 100, el resultado es `inconclusive`. Igual que en T1, la
+  lista nunca sale de The Parking.
+- **Material needed:** (1) el mensaje, el de T1 con el código del nuevo grupo; (2) la página de oferta
+  de T1 más la detección del computador, el QR y el envío del link por WhatsApp o SMS; (3) la misma
+  pantalla de cierre; (4) una hoja de captura con las columnas de T1 más `dispositivo` (computador o
+  celular), `paso_al_celular` (sí o no), `cuenta_nueva` (sí o no, revisada para cada registro y no
+  solo a mano) y `ayuda_taquilla` (sí o no). Antes de enviar, tecnología confirma que el onboarding
+  guarda `origen`, `grupo`, `cobro_auto` y si la cuenta es nueva. Queda fuera a propósito: el pago real,
+  la comisión, el registro web y cualquier mención del recordatorio (A3).
+- **Material:** [materials/t6-pago-mensualidad-lista-espera/](materials/t6-pago-mensualidad-lista-espera/)
+  — [mensaje](materials/t6-pago-mensualidad-lista-espera/mensaje.md) ·
+  [página de oferta](materials/t6-pago-mensualidad-lista-espera/pagina-oferta.html) ·
+  [pantalla de cierre](materials/t6-pago-mensualidad-lista-espera/pantalla-cierre.md) ·
+  [instrucciones de envío](materials/t6-pago-mensualidad-lista-espera/instrucciones-envio.md) ·
+  [hoja de captura](materials/t6-pago-mensualidad-lista-espera/hoja-captura.md). Antes de enviar,
+  tecnología conecta el QR y el envío del link a servicios propios de Flypass y confirma que el
+  onboarding guarda `desde` y `cuenta_nueva`.
+- **Duration:** un ciclo de corte, o dos si el primero no llega a 100 entregados. Envío unos 5 días
+  antes del corte, ventana abierta hasta el día del corte y una semana para consolidar.
+- **Signal and threshold:** registros con medio de pago de cuentas nuevas, hechos antes del corte desde
+  el link del grupo, ÷ mensajes entregados. Umbral: **≥ 15 %**, la misma vara de adquisición de T1,
+  fijada antes de correr. Datos descriptivos, sin umbral: % de visitas desde el computador que pasan al
+  celular y terminan; % de registros que marcan la casilla de cobro automático.
+- **Decision rule:** continue si ≥ 15 % · change si está entre 5 % y menos de 15 % (por ejemplo,
+  probar la ayuda en taquilla como versión nueva, con su propia prueba) · discard si < 5 %.
+- **Expected provenance:** real
+- **Next step if it passes:** Wizard of Oz: cobrar una mensualidad real por Flypass a unos 20 de los
+  registrados, con conciliación manual con The Parking, para medir el pago y no solo el registro.
+
 ## Resultados
 
-*(Lo agrega /analyze-solution-tests.)*
+### T1. pago-mensualidad-app: puerta falsa
+
+- **Qué se observó:** 113 mensajes entregados al grupo A (126 enviados) en 4 parqueaderos. Envío el
+  2026-12-23 (Alcázar salió el 2026-12-24, un día tarde) y corte el 2026-12-30; consolidación el
+  2027-01-06. Hubo 35 visitantes de la página, 24 registros iniciados y 18 registros con medio de pago
+  desde el link del grupo A. Datos: [resultados-data-capturada](materials/t1-pago-mensualidad-app/resultados-data-capturada.md).
+- **Ajustes según el diseño (segmento y ventana):** no cuentan P07 (no es mensualista, le reenviaron el
+  link), P21 (cuenta Flypass desde 2024) ni P16 (dejó el medio de pago el 2026-12-31, después del
+  corte). Quedan **15 de 113 = 13,3 %**.
+- **Desviaciones:** el 2026-12-24, el cajero de Torre Caoba mostró el mensaje en la taquilla y ayudó a
+  P04, P05 y P06; no estaba en el diseño. Sin ellos, 12 de 113 = 10,6 %. Solo se verificó la cuenta
+  existente de P21: si otros ya tenían Flypass, la tasa baja (saldría de `change` solo si 10 o más de
+  los 15 la tenían). En P05 y P16 no quedó guardado el tipo de medio de pago.
+- **Descriptivo, sin umbral:**
+  - 7 de 15 (47 %) marcaron la casilla de cobro automático.
+  - Con lista de espera (Torre Caoba, Plaza Nogal): 11 de 63 (17,5 %); sin la ayuda del cajero, 8 de
+    63 (12,7 %). Sin lista de espera (Calle 72, Alcázar): 4 de 50 (8 %).
+  - Fricción: 2 se frenaron en el computador porque la pantalla pedía bajar la app (P17, P31; a P31
+    nadie le respondió antes del corte), 1 se fue en la verificación de identidad (P26) y 3 en el
+    medio de pago (P11, P30, y P19 con tarjeta débito rechazada dos veces).
+- **Procedencia:** `real`
+- **Resultado:** `failed` (13,3 % < 15 %; las lecturas corregidas van de 10,6 % a 13,3 %).
+- **Decisión:** `change`.
+
+### T2, T3, T4, T5
+
+`not run`. Siguen en `ready`.
 
 ## Decisión
 
-*(Lo agrega /analyze-solution-tests.)*
+**A1 `pago-mensualidad-app`: `change`.** 13,3 % no llega al 15 %, pero queda lejos del 5 % de descarte.
+La versión nueva va solo a parqueaderos con lista de espera, con un flujo que funcione desde el
+computador o pase al celular. Necesita su propia prueba: el resultado de T1 aplica a lo que se probó.
+La ayuda en taquilla es otra variante que se observó, pero no se probó. A1 sigue pendiente de T5
+(alcance técnico). La versión nueva se prueba en T6 (diseñada el 2026-12-16).
+
+**A2, A3 y A4:** sin decisión; sus pruebas (T2, T3, T4) no han corrido.

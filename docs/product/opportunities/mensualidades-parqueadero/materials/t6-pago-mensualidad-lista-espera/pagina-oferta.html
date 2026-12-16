@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paga tu mensualidad desde la app Flypass</title>
+<!--
+  T6 · Página de oferta (fake door), versión cambiada de T1: parqueaderos con lista de espera y paso
+  del computador al celular.
+  Para tecnología:
+  - El link del mensaje llega con ?grupo=T6&parqueadero=<nombre del parqueadero>. Registre cada visita
+    con grupo, parqueadero y dispositivo (computador | celular). El nombre del parqueadero solo se
+    muestra en el título; The Parking no aparece ante el mensualista.
+  - En el CELULAR, el botón lleva al onboarding real con: origen=mensualidad, grupo=T6,
+    parqueadero, cobro_auto=si|no y desde=celular|computador.
+  - En el COMPUTADOR no hay registro web. La página muestra un QR y un campo para enviar el link al
+    celular por WhatsApp o SMS. Ese link es esta misma página con desde=computador y la casilla ya
+    elegida; al abrirlo en el celular, el botón pasa desde=computador al onboarding. Así se cuenta
+    paso_al_celular.
+  - El onboarding debe guardar origen, grupo, parqueadero, cobro_auto, desde y si la cuenta es nueva
+    (cuenta_nueva), para cada registro.
+  - Al terminar el onboarding con origen=mensualidad, mostrar la pantalla de cierre (pantalla-cierre.md).
+  - Reemplace ONBOARDING_URL, QR_ENDPOINT y SEND_LINK_ENDPOINT por servicios propios de Flypass. El QR
+    se genera en un servidor de Flypass, nunca en un servicio externo.
+  - Para revisar la página: ?vista=computador o ?vista=celular fuerza la vista.
+-->
+<style>
+  :root { --ink:#1d2330; --muted:#5b6474; --line:#d9dde4; --accent:#0a5bd3; --bg:#f6f7f9; --ok:#1f7a3d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  main { max-width:440px; margin:0 auto; padding:32px 20px 48px; }
+  h1 { font-size:1.6rem; line-height:1.25; margin:0 0 12px; }
+  h2 { font-size:1.1rem; margin:0 0 8px; }
+  p.lead { color:var(--muted); margin:0 0 24px; }
+  ul { list-style:none; padding:0; margin:0 0 28px; }
+  li { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  li strong { display:block; }
+  label.opt { display:flex; gap:12px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:24px; cursor:pointer; }
+  label.opt input { width:22px; height:22px; margin:2px 0 0; flex:none; }
+  label.opt small { display:block; color:var(--muted); }
+  .cta { display:block; width:100%; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:16px; border:0; border-radius:10px; font-size:1.05rem; font-family:inherit; cursor:pointer; }
+  .cta:focus-visible, input:focus-visible, button:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+  p.foot { color:var(--muted); font-size:.9rem; margin-top:16px; text-align:center; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 16px; margin-bottom:14px; }
+  .qr { width:180px; height:180px; margin:12px auto 4px; display:flex; align-items:center; justify-content:center; border:1px dashed var(--line); color:var(--muted); font-size:.85rem; text-align:center; }
+  .qr img { width:180px; height:180px; }
+  .center { text-align:center; }
+  .muted { color:var(--muted); font-size:.92rem; }
+  fieldset { border:0; padding:0; margin:8px 0 12px; display:flex; gap:18px; }
+  input[type=tel] { width:100%; padding:12px; font-size:1rem; border:1px solid var(--line); border-radius:8px; margin-bottom:12px; font-family:inherit; }
+  .msg { margin:10px 0 0; font-size:.92rem; }
+  .msg.ok { color:var(--ok); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Paga tu mensualidad de <span class="pq">tu parqueadero</span> desde la app Flypass</h1>
+  <p class="lead">Sin ir a la taquilla y sin depender de su horario.</p>
+
+  <ul>
+    <li><strong>A cualquier hora</strong>Pagas desde el celular cuando te quede bien.</li>
+  </ul>
+
+  <label class="opt">
+    <input type="checkbox" id="cobroAuto">
+    <span>Quiero que se cobre solo cada mes, con aviso previo
+      <small>Opcional. Puedes dejarlo sin marcar.</small></span>
+  </label>
+
+  <!-- Vista celular -->
+  <section id="vistaCelular">
+    <a class="cta" id="cta" href="#">Crear mi cuenta Flypass</a>
+    <p class="foot">Para pagar desde la app necesitas una cuenta Flypass con un medio de pago.</p>
+  </section>
+
+  <!-- Vista computador -->
+  <section id="vistaComputador" hidden>
+    <div class="box center">
+      <h2>Sigue en tu celular</h2>
+      <p class="muted">La cuenta Flypass se crea en la app. Escanea este código con la cámara del celular.</p>
+      <div class="qr" id="qr">Código QR</div>
+    </div>
+    <div class="box">
+      <h2>O te enviamos el link</h2>
+      <form id="formEnvio" novalidate>
+        <fieldset>
+          <legend class="muted" style="margin-bottom:6px">Enviar por</legend>
+          <label><input type="radio" name="canal" value="whatsapp" checked> WhatsApp</label>
+          <label><input type="radio" name="canal" value="sms"> SMS</label>
+        </fieldset>
+        <label for="cel" class="muted">Número de celular</label>
+        <input type="tel" id="cel" inputmode="numeric" autocomplete="tel" placeholder="300 123 4567">
+        <button class="cta" type="submit">Enviarme el link</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <p class="foot">Para pagar desde la app necesitas una cuenta Flypass con un medio de pago.</p>
+  </section>
+</main>
+<script>
+  var ONBOARDING_URL = "https://ONBOARDING_URL";
+  var QR_ENDPOINT = "";          // servicio propio de Flypass que devuelve la imagen del QR para un link
+  var SEND_LINK_ENDPOINT = "";   // servicio propio de Flypass que envía el link por WhatsApp o SMS
+
+  var q = new URLSearchParams(location.search);
+  var grupo = q.get("grupo") || "T6";
+  var pq = q.get("parqueadero") || "";
+  var desde = q.get("desde") === "computador" ? "computador" : "celular";
+  var caja = document.getElementById("cobroAuto");
+  if (q.get("cobro_auto") === "si") caja.checked = true;
+  if (pq) document.querySelector(".pq").textContent = pq;
+
+  function esComputador() {
+    var v = q.get("vista");
+    if (v === "computador") return true;
+    if (v === "celular") return false;
+    var movil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    var tactil = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+    return !movil && !tactil;
+  }
+
+  function linkCelular() {
+    var p = new URLSearchParams({ grupo: grupo, parqueadero: pq, desde: "computador",
+      cobro_auto: caja.checked ? "si" : "no" });
+    return location.origin + location.pathname + "?" + p.toString();
+  }
+
+  function pintarQR() {
+    var qr = document.getElementById("qr");
+    if (!QR_ENDPOINT) { qr.textContent = "Código QR (lo genera Flypass)"; return; }
+    qr.innerHTML = "";
+    var img = new Image();
+    img.alt = "Código QR para abrir esta página en el celular";
+    img.src = QR_ENDPOINT + "?url=" + encodeURIComponent(linkCelular());
+    qr.appendChild(img);
+  }
+
+  if (esComputador()) {
+    document.getElementById("vistaCelular").hidden = true;
+    document.getElementById("vistaComputador").hidden = false;
+    pintarQR();
+    caja.addEventListener("change", pintarQR);
+
+    document.getElementById("formEnvio").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = document.getElementById("msg");
+      var cel = document.getElementById("cel").value.replace(/\D/g, "");
+      msg.className = "msg";
+      if (!/^3\d{9}$/.test(cel)) { msg.textContent = "Escribe un celular de 10 dígitos que empiece por 3."; return; }
+      var canal = document.querySelector("input[name=canal]:checked").value;
+      var listo = function () {
+        msg.className = "msg ok";
+        msg.textContent = "Listo. Abre el link en tu celular para crear tu cuenta.";
+      };
+      if (!SEND_LINK_ENDPOINT) { listo(); return; }
+      fetch(SEND_LINK_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ canal: canal, celular: cel, link: linkCelular(), grupo: grupo }) })
+        .then(function (r) { if (!r.ok) throw r; listo(); })
+        .catch(function () { msg.textContent = "No pudimos enviarlo. Usa el código QR o intenta de nuevo."; });
+    });
+  } else {
+    document.getElementById("cta").addEventListener("click", function (e) {
+      e.preventDefault();
+      var p = new URLSearchParams({ origen: "mensualidad", grupo: grupo, parqueadero: pq,
+        cobro_auto: caja.checked ? "si" : "no", desde: desde });
+      location.href = ONBOARDING_URL + "?" + p.toString();
+    });
+  }
+</script>
+</body>
+</html>

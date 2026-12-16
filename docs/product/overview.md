@@ -60,12 +60,14 @@ Ordenadas por impacto × incertidumbre — la primera es la siguiente a atacar.
    comisión no es la causa principal de abandono.
 9. [product] [value] Los usuarios eligen Flypass sobre todo para ahorrar tiempo y no hacer fila al salir, y quienes aprendieron a usarlo en centros comerciales son quienes más lo recomiendan.
 10. [feature: pago-mensualidad-app] [value] Al menos el 15 % de los mensualistas de The Parking que pagan en taquilla o por link y no tienen Flypass se registra y paga una mensualidad por la app cuando se le ofrece.
+    — weakened by [solution-tests](opportunities/mensualidades-parqueadero/solution-tests.md) (2027-01-06)
 11. [feature: pago-mensualidad-app] [feasibility] El pago manual y el cobro automático opcional, con cargo a tarjeta de crédito además del saldo, se construyen como un solo desarrollo dentro de un mes y $30 M.
 12. [feature: politica-operador-pago-flexible] [value] Con pago fuera de taquilla y días de gracia, los atrasos con recargo o bloqueo no caen de forma visible frente a hoy.
 13. [feature: recordatorio-corte] [value] Los mensualistas sin Flypass se registran en Flypass para
     recibir un recordatorio del corte.
 14. [feature: red-seguridad-talanquera] [viability] Los dueños de los parqueaderos de The Parking aceptan no bloquear al mensualista vencido y cobrarle por uso vía Flypass.
 15. [feature: politica-operador-pago-flexible] [viability] The Parking y al menos un dueño de su cartera aceptan aplicar, en al menos un parqueadero, el pago fuera de taquilla y días de gracia antes del recargo o el bloqueo.
+16. [feature: pago-mensualidad-app] [value] En los parqueaderos de The Parking con lista de espera, al menos el 15 % de los mensualistas que pagan en taquilla o por link y no tienen Flypass se registra con medio de pago cuando se le ofrece pagar la mensualidad en la app, con una oferta que desde el computador lo pasa al celular.
 
 ## Cambios en la V2 (2026-12-10)
 
@@ -78,3 +80,6 @@ Ordenadas por impacto × incertidumbre — la primera es la siguiente a atacar.
   posible oportunidad.
 - 2026-12-14: se registra la creencia 15 (viabilidad de A2), que se prueba primero en
   [solution-tests.md](opportunities/mensualidades-parqueadero/solution-tests.md), T3.
+- 2026-12-16: se registra la creencia 16, la versión cambiada de A1 después de T1 (`change`): solo
+  parqueaderos con lista de espera y paso del computador al celular. Se prueba en
+  [solution-tests.md](opportunities/mensualidades-parqueadero/solution-tests.md), T6.
