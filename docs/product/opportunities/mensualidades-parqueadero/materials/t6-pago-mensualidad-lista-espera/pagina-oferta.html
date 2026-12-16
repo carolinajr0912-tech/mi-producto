@@ -22,6 +22,8 @@
   - Al terminar el onboarding con origen=mensualidad, mostrar la pantalla de cierre (pantalla-cierre.md).
   - Reemplace ONBOARDING_URL, QR_ENDPOINT y SEND_LINK_ENDPOINT por servicios propios de Flypass. El QR
     se genera en un servidor de Flypass, nunca en un servicio externo.
+  - La comisión de $9.900 por mensualidad se muestra en las dos vistas, antes del botón (agregada el
+    2026-12-16, desde la spec de pago-mensualidad-app). No se cobra nada en la prueba.
   - Para revisar la página: ?vista=computador o ?vista=celular fuerza la vista.
 -->
 <style>
@@ -60,6 +62,7 @@
 
   <ul>
     <li><strong>A cualquier hora</strong>Pagas desde el celular cuando te quede bien.</li>
+    <li><strong>Costo del servicio: $9.900 por mensualidad</strong>Se suma al valor de tu mensualidad y solo se cobra cuando la pagas desde la app.</li>
   </ul>
 
   <label class="opt">

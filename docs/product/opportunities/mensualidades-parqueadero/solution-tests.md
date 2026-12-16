@@ -213,31 +213,38 @@ versión: cambian el segmento y el flujo desde el computador.
 - **Belief under test:** "[feature: pago-mensualidad-app] [value] En los parqueaderos de The Parking
   con lista de espera, al menos el 15 % de los mensualistas que pagan en taquilla o por link y no
   tienen Flypass se registra con medio de pago cuando se le ofrece pagar la mensualidad en la app, con
-  una oferta que desde el computador lo pasa al celular." (overview, creencia 16)
-- **Risk:** [value]
+  una oferta que desde el computador lo pasa al celular." (overview, creencia 16). Desde el
+  2026-12-16, con la comisión visible, la misma señal prueba también "[feature: pago-mensualidad-app]
+  [viability] Con la comisión de $9.900 por mensualidad visible en la oferta, al menos el 15 %… se
+  registra con medio de pago." (overview, creencia 17)
+- **Risk:** [value] · [viability]
 - **Test type:** fake-door
 - **What we do:** el mismo mecanismo de T1. Unos 5 días antes del corte, The Parking envía por su canal
   habitual (correo o WhatsApp) la oferta de pagar la mensualidad desde la app Flypass. El link lleva a
   la página de oferta, con la casilla opcional de cobro automático, y luego al onboarding real. Al
   terminar, la pantalla de cierre honesta dice que el pago en la app arranca más adelante. Cambia en
-  tres cosas:
+  cuatro cosas:
   1. **Segmento:** solo parqueaderos de The Parking con lista de espera.
   2. **Computador:** si la página se abre en un computador, muestra un QR y ofrece enviar el link por
      WhatsApp o SMS para seguir en el celular. No hay registro web.
   3. **Sin ayuda en taquilla:** se le pide a The Parking que los cajeros no promuevan la oferta. Si
      pasa igual, esos registros se cuentan aparte y el resultado se lee con y sin ellos.
+  4. **Precio visible:** la página de oferta muestra "Costo del servicio: $9.900 por mensualidad",
+     antes del botón. Se agregó el 2026-12-16, antes del envío, para que la prueba cubra la oferta de la
+     [spec](../../features/pago-mensualidad-app/spec.md). El mensaje no cambia.
 - **With whom:** mensualistas de los parqueaderos de The Parking con lista de espera que pagan en
   taquilla o por link y no tienen cuenta Flypass. Quedan fuera Torre Caoba y Plaza Nogal, que ya
   recibieron la oferta en T1. Mínimo 100 mensajes entregados; si un corte no alcanza, se suma el
   siguiente con el mismo diseño. Con menos de 100, el resultado es `inconclusive`. Igual que en T1, la
   lista nunca sale de The Parking.
 - **Material needed:** (1) el mensaje, el de T1 con el código del nuevo grupo; (2) la página de oferta
-  de T1 más la detección del computador, el QR y el envío del link por WhatsApp o SMS; (3) la misma
+  de T1 más la detección del computador, el QR, el envío del link por WhatsApp o SMS y la comisión de
+  $9.900; (3) la misma
   pantalla de cierre; (4) una hoja de captura con las columnas de T1 más `dispositivo` (computador o
   celular), `paso_al_celular` (sí o no), `cuenta_nueva` (sí o no, revisada para cada registro y no
   solo a mano) y `ayuda_taquilla` (sí o no). Antes de enviar, tecnología confirma que el onboarding
-  guarda `origen`, `grupo`, `cobro_auto` y si la cuenta es nueva. Queda fuera a propósito: el pago real,
-  la comisión, el registro web y cualquier mención del recordatorio (A3).
+  guarda `origen`, `grupo`, `cobro_auto` y si la cuenta es nueva. Queda fuera a propósito: el pago real
+  (no se cobra nada, tampoco la comisión), el registro web y cualquier mención del recordatorio (A3).
 - **Material:** [materials/t6-pago-mensualidad-lista-espera/](materials/t6-pago-mensualidad-lista-espera/)
   — [mensaje](materials/t6-pago-mensualidad-lista-espera/mensaje.md) ·
   [página de oferta](materials/t6-pago-mensualidad-lista-espera/pagina-oferta.html) ·
@@ -256,7 +263,8 @@ versión: cambian el segmento y el flujo desde el computador.
   probar la ayuda en taquilla como versión nueva, con su propia prueba) · discard si < 5 %.
 - **Expected provenance:** real
 - **Next step if it passes:** Wizard of Oz: cobrar una mensualidad real por Flypass a unos 20 de los
-  registrados, con conciliación manual con The Parking, para medir el pago y no solo el registro.
+  registrados, con conciliación manual con The Parking, para medir el pago y no solo el registro
+  (creencia 19: al menos el 60 % de los registrados paga su primera mensualidad por la app).
 
 ## Resultados
 

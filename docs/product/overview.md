@@ -68,6 +68,12 @@ Ordenadas por impacto × incertidumbre — la primera es la siguiente a atacar.
 14. [feature: red-seguridad-talanquera] [viability] Los dueños de los parqueaderos de The Parking aceptan no bloquear al mensualista vencido y cobrarle por uso vía Flypass.
 15. [feature: politica-operador-pago-flexible] [viability] The Parking y al menos un dueño de su cartera aceptan aplicar, en al menos un parqueadero, el pago fuera de taquilla y días de gracia antes del recargo o el bloqueo.
 16. [feature: pago-mensualidad-app] [value] En los parqueaderos de The Parking con lista de espera, al menos el 15 % de los mensualistas que pagan en taquilla o por link y no tienen Flypass se registra con medio de pago cuando se le ofrece pagar la mensualidad en la app, con una oferta que desde el computador lo pasa al celular.
+17. [feature: pago-mensualidad-app] [viability] Con la comisión de $9.900 por mensualidad visible en la oferta, al menos el 15 % de los mensualistas de parqueaderos con lista de espera que no tienen Flypass se registra con medio de pago.
+    — señal en contra: 0 de 7 atrasados sin tag eligieron un débito de $9.900 en la encuesta
+    [docs/product/evidence/insights/2026-12-09-1923-encuesta-v2-mensualidades.md] (`synthetic`)
+18. [feature: pago-mensualidad-app] [feasibility] El pago manual y el cobro automático opcional con cargo al saldo Flypass, con conciliación diaria con The Parking, se construyen en un mes y $30 M. — reemplaza a la creencia 11 para la versión de la spec, sin tarjeta de crédito.
+19. [feature: pago-mensualidad-app] [value] Al menos el 60 % de los mensualistas que se registran desde la oferta paga su primera mensualidad por la app, con cargo al saldo.
+20. [feature: pago-mensualidad-app] [usability] Quienes activan el cobro automático y tienen saldo por recarga, no débito automático, tienen saldo suficiente el día del cobro en al menos 9 de cada 10 cobros.
 
 ## Cambios en la V2 (2026-12-10)
 
@@ -83,3 +89,7 @@ Ordenadas por impacto × incertidumbre — la primera es la siguiente a atacar.
 - 2026-12-16: se registra la creencia 16, la versión cambiada de A1 después de T1 (`change`): solo
   parqueaderos con lista de espera y paso del computador al celular. Se prueba en
   [solution-tests.md](opportunities/mensualidades-parqueadero/solution-tests.md), T6.
+- 2026-12-16: se registran las creencias 17 a 20, de la
+  [spec de pago-mensualidad-app](features/pago-mensualidad-app/spec.md): comisión de $9.900, alcance
+  técnico sin tarjeta de crédito, pago después del registro y saldo para el cobro automático. La 17 se
+  prueba en T6, cuya página de oferta ahora muestra la comisión.
